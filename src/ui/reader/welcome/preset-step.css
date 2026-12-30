@@ -1,0 +1,92 @@
+/* Only attached while the original helper is part of the welcome dialog. */
+:host([data-quick-helper]) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 1 !important;
+}
+:host([data-quick-helper]) .destined-root {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  color-scheme: dark;
+  --panel: #111b31;
+  --panel2: #17243e;
+  --input: #0d162b;
+  --ink: #f1eee8;
+  --muted: #b2c0da;
+  --gold: #efd3a0;
+  --gold2: #cead79;
+  --blue: #bbd4ff;
+  --line: #35435e;
+  --soft: #c1d6ff0d;
+  --selected: #e9c9901a;
+  --surface: #17243e;
+  --surface-end: #141f36;
+  --success: #94dfc2;
+  --danger: #ffa6a1;
+  --warning: #ffdb98;
+  color: var(--ink);
+  scrollbar-color: #5e6c85 transparent;
+}
+:host([data-quick-helper]) .destined-root .panel-slot .panel {
+  position: absolute !important;
+  inset: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  background: none;
+  opacity: 1;
+}
+:host([data-quick-helper]) .panel > :is(.panel-head, .panel-resize-handle, .configuration-shortcut, .welcome-banner-slot),
+:host([data-quick-helper]) .panel > .panel-layout > nav.tabs { display: none !important; }
+:host([data-quick-helper]) .destined-root .panel .panel-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  min-height: 0;
+}
+:host([data-quick-helper]) .panel-layout > .content > .section-head:first-child:not(:has(button, input, select, textarea, a)) {
+  display: none;
+}
+/* Quick setup handles these two choices. Keep any other fields in the
+   after-body section available on presets with extra options. */
+:host([data-quick-helper]) .content-daily .placement-section:has([data-action="variable-mode"]),
+:host([data-quick-helper]) .content-daily .variable-card,
+:host([data-quick-helper]) .content-daily .placed-prompt:has([aria-label*="回复摘要"]),
+:host([data-quick-helper]) .content-daily .placement-section:has([aria-label*="回复摘要"]):not(:has(.placed-prompt:nth-child(2))) {
+  display: none !important;
+}
+:host([data-quick-helper]) .panel-layout > .content {
+  padding: 2px 9px 18px 1px !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+:host([data-quick-helper]) .panel .status {
+  min-height: 26px;
+  padding: 6px 0 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+:host([data-quick-helper]) .panel .status-error { color: var(--danger); }
+:host([data-quick-helper]) .panel .status-saved { color: var(--success); }
+:host([data-quick-helper]) .panel .status-saving { color: var(--gold); }
+:host([data-quick-helper]) .destined-root .panel-layout :is(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  :host([data-quick-helper]) .panel-layout > .content { padding-right: 1px !important; }
+}

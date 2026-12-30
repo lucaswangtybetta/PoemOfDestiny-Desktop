@@ -1,0 +1,315 @@
+/* Modified for PoemOfDestiny-Desktop. See NOTICE.md for licensing. */
+/* Reading chrome. The page, toolbar, and native popovers keep their own
+   scroll and anchor contexts, independent of the title screen. */
+.is-codex .reader-header {
+  position: relative;
+  padding-inline: var(--gutter);
+  min-height: 62px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(105deg, var(--ink-bg), var(--glass) 62%, var(--ink-header));
+  box-shadow: inset 0 -1px var(--ink-border), 0 4px 16px #03081420;
+}
+.is-codex .reader-header::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 0;
+  height: 1px;
+  pointer-events: none;
+  background: var(--edge);
+  opacity: .4;
+}
+.is-codex .reader-identity { min-width: 0; padding-block: 6px; }
+.is-codex .reader-header .destiny-brand:not(.btn) {
+  width: auto;
+  height: auto;
+  margin: 0;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  line-height: 1;
+}
+.is-codex .destiny-brand img {
+  width: 39px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 0;
+  outline: none;
+  filter: drop-shadow(0 1px 5px #89b6ff40);
+}
+.is-codex .destiny-brand strong {
+  color: var(--shine);
+  font: 600 17px/1.25 var(--gate-ink);
+  letter-spacing: .22em;
+  padding-inline-start: 1px;
+}
+.is-codex .destiny-brand small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-accent);
+  text-transform: uppercase;
+  font: 600 9px/1.2 var(--gate-roman);
+  letter-spacing: .082em;
+}
+.is-codex .destiny-brand:hover img { filter: drop-shadow(0 0 6px #ffdaa293); }
+.is-codex[data-ui-theme="day"] .destiny-brand img {
+  filter: brightness(.69) saturate(1.3) drop-shadow(0 1px 1px #20325740);
+}
+.is-codex .reader-nav { grid-template-columns: 88px 100px 88px 100px; gap: 8px; }
+.is-codex .reader-nav > button:not(.btn) {
+  gap: 9px;
+  font: 500 15px/1.4 var(--gate-ink);
+  letter-spacing: .1em;
+  color: var(--ink-quote-text);
+}
+.is-codex .reader-nav > button[aria-current] {
+  color: var(--shine);
+  font-weight: 700;
+  background-image: linear-gradient(transparent 8%, var(--ink-accent-soft));
+}
+.is-codex .reader-nav > button[aria-current]::after {
+  bottom: 0;
+  left: 1px;
+  right: 1px;
+  background: var(--edge);
+  filter: drop-shadow(0 -2px 4px var(--ink-accent));
+}
+.is-codex .reader-nav > button:is([popovertarget],.reader-type-trigger)::before { left: -4px; border-color: var(--ink-border); }
+.is-codex .reader-actions { gap: 6px; }
+.is-codex .reader-actions button:not(.btn) { border-radius: 50%; }
+.is-codex .reader-connection {
+  font-size: 12px;
+  padding-inline-end: 15px;
+  margin: 0 5px 0 0;
+  border-inline-end: 1px solid var(--ink-border-strong);
+}
+.is-codex .reader-connection::before { margin-right: 7px; }
+.is-codex .reader-connection[data-enabled="true"]::before {
+  background: #74d6bf;
+  box-shadow: 0 0 7px #69e3cca6;
+}
+.is-codex[data-ui-theme="day"] .reader-connection[data-enabled="true"]::before { background: #18806e; }
+.is-codex .reader-menu {
+  background: linear-gradient(125deg, var(--ink-surface-2), var(--ink-surface) 52%);
+  box-shadow: 0 14px 40px var(--ink-menu-shadow), inset 0 1px 0 #ffffff0c;
+  border-color: var(--ink-border-strong);
+  border-radius: 8px;
+  font-family: var(--ui-face);
+}
+.is-codex .reader-menu .btn { font-family: var(--ui-face); }
+.is-codex .reader-menu .reader-field select.composer-tool-select { padding: 2px 6px; height: 32px; }
+.is-codex .reader-settings-menu button:not(.btn) { font: 14px/1.45 var(--ui-face); }
+.is-codex .reader-settings-menu button[aria-current] {
+  background: var(--lit);
+  color: var(--shine);
+}
+.is-codex .reader-settings-menu button:hover { background: var(--lit); }
+.is-codex .reader-settings-menu svg { flex-shrink: 0; }
+
+/* The width preference still controls both surfaces, including full width. */
+.is-codex .reader-stage { margin-inline: var(--reader-inset); }
+.is-codex .reader-stage > .chat-stream {
+  --chat-padding: 14px;
+  padding: var(--chat-padding) 0;
+  gap: 14px;
+  scrollbar-color: var(--ink-border-strong) transparent;
+}
+.is-codex .chat-stream > .story-paper:not(:has(.astrolabe-floor)) {
+  background: var(--panel);
+  border-color: var(--ink-border);
+  border-radius: 9px;
+  padding: 14px clamp(14px, 2vw, 28px) 20px;
+}
+.is-codex .chat-stream > .user-bubble {
+  background: linear-gradient(115deg, var(--ink-player-bg), var(--glass));
+  padding-block: 13px;
+  padding-inline-start: 20px;
+  border-color: var(--ink-border-strong);
+  border-left: 2px solid var(--ink-accent);
+  border-radius: 4px 9px 9px 4px;
+  font-size: var(--prose-font-size);
+  line-height: var(--prose-line-height);
+}
+.is-codex .user-bubble > .muted { color: var(--ink-accent); }
+.is-codex .chat-stream .floor-actions:has(.reader-menu-trigger) { margin-inline-end: 0; }
+.is-codex .chat-stream > .destiny-empty:not(:has(.astrolabe-floor)) {
+  margin-block: auto;
+  width: min(100%, 620px);
+  text-align: center;
+  align-items: center;
+  gap: 22px;
+  padding: clamp(24px, 6cqw, 54px) 14px;
+}
+.destiny-empty h2 {
+  font: 600 clamp(18px, 4cqw, 26px)/1.5 var(--gate-ink);
+  letter-spacing: .07em;
+  color: var(--shine);
+  margin: 0 0 .6em;
+}
+.destiny-empty p { color: var(--ink-quote-text); font-family: var(--ui-face); }
+.destiny-empty .row { flex-wrap: wrap; }
+.is-codex .story-paper:has(> .st-opening-body) > .row > .muted {
+  color: var(--ink-text-bright);
+  font: 600 14px/1.6 var(--gate-ink);
+  overflow-wrap: anywhere;
+}
+.is-codex .story-paper:has(> .st-opening-body) .floor-actions { flex: none; }
+.is-codex .story-paper:has(> .greeting-swipe-bar) > .row .badge { display: none; }
+.is-codex .st-opening-body > button.btn {
+  min-height: 34px;
+  border-radius: 5px;
+  color: var(--ink-accent);
+  background: var(--ink-surface-2);
+  font: 14px/1.4 var(--gate-ink);
+  letter-spacing: .065em;
+}
+.is-codex .story-paper > .greeting-swipe-bar {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.is-codex .greeting-swipe-bar .btn {
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--ink-border);
+  border-radius: 5px;
+  color: var(--ink-accent);
+  font: 19px/1 var(--gate-roman);
+}
+.is-codex .greeting-counter-btn { color: var(--ink-quote-text); font: 13px/1.4 var(--ui-face); }
+.is-codex .story-paper:has(> .st-opening-body > button.btn) > .art-dock { margin-top: 0; }
+@container (min-width: 370px) {
+  .is-codex .chat-stream > .story-paper:has(> .st-opening-body > button.btn):has(> .greeting-swipe-bar) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .is-codex .story-paper:has(> .st-opening-body) > :is(.row, .art-dock) { grid-column: 1 / -1; }
+}
+.is-codex .inline-widget-label:has(+ iframe[data-tavern-options]) { display: none; }
+.is-codex :is(.greeting-swipe-bar, .load-more-floors-btn, .option-btn) {
+  background: var(--glass);
+  color: var(--ink-quote-text);
+  border-radius: 6px;
+  border-color: var(--ink-border);
+}
+.is-codex .floor-editor { padding-block: 10px; gap: 10px; background: transparent; }
+.is-codex .floor-editor > .textarea {
+  font-size: max(14px, var(--prose-font-size));
+  line-height: var(--prose-line-height);
+  padding: clamp(10px, 1.6vw, 20px);
+}
+.is-codex .desktop-composer {
+  width: calc(100% - 2 * var(--reader-inset));
+  padding: 10px 0 6px;
+  gap: 6px;
+  position: relative;
+  border: none;
+  background: transparent;
+}
+.is-codex .desktop-composer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ink-border), var(--ink-border-strong), var(--ink-border));
+}
+.is-codex .script-shortcuts > .btn {
+  color: var(--ink-quote-text);
+  border: 1px solid var(--ink-border);
+  background: var(--glass);
+}
+.is-codex .desktop-composer .composer-row {
+  padding: 8px 9px 8px 16px;
+  background: linear-gradient(110deg, var(--ink-surface), var(--ink-header));
+  border: 1px solid var(--ink-border-strong);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px #03071415, inset 0 1px #ffffff08;
+}
+.is-codex .desktop-composer .composer-row:focus-within {
+  border-color: var(--ink-accent);
+  box-shadow: 0 0 0 2px var(--ink-accent-soft);
+  outline: none;
+}
+.is-codex .desktop-composer .composer-input {
+  font-family: var(--ui-face);
+  color: var(--ink-text-bright);
+  caret-color: var(--ink-accent);
+  outline: none;
+}
+.is-codex .desktop-composer .composer-input::placeholder { color: var(--ink-text-muted); }
+.is-codex .desktop-composer .composer-send {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 600 14px/1.4 var(--gate-ink);
+  letter-spacing: .06em;
+}
+.is-codex .desktop-composer .composer-send:hover:enabled { filter: brightness(1.1); }
+.is-codex .desktop-composer .composer-send:disabled,
+.is-codex .desktop-composer .composer-input:placeholder-shown ~ .composer-send {
+  color: var(--ink-quote-text);
+  background: var(--ink-surface-2);
+  border-color: var(--ink-border-strong);
+  box-shadow: none;
+  cursor: default;
+}
+.is-codex .desktop-composer .composer-toolbar :is(.reader-menu-trigger, .composer-replay) {
+  font-family: var(--ui-face);
+  color: var(--ink-quote-text);
+}
+.is-codex .composer-status { color: var(--ink-text-muted); }
+@container (max-width: 820px) {
+  .is-codex .reader-header {
+    /* The home button and the two actions keep their full hit areas.
+       The four navigation tracks share the space between them. */
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 344px) max-content;
+    grid-template-areas: "identity navigation actions";
+    min-height: 54px;
+    column-gap: 10px;
+  }
+  .is-codex .reader-nav { grid-template-columns: repeat(2, 4fr 5fr); border: 0; }
+  .is-codex .reader-nav > button:not(.btn) { gap: 6px; font-size: 14px; }
+  .is-codex .reader-actions { gap: 2px; }
+  .is-codex .reader-connection { display: none; }
+  .is-codex .destiny-brand img { width: 32px; height: 35px; }
+  .is-codex .reader-stage > .chat-stream { --chat-padding: 9px; gap: 10px; }
+}
+@container (max-width: 620px) {
+  .is-codex .reader-nav { gap: 4px; }
+  .is-codex .reader-nav > button:is([popovertarget],.reader-type-trigger)::before { left: -2px; }
+  .is-codex .reader-nav > button:not(.btn) { font-size: 12px; letter-spacing: .025em; gap: 5px; }
+  .is-codex .reader-nav > button > svg { width: 14px; height: 14px; }
+  .is-codex .reader-nav > button[popovertarget] > svg:last-child { width: 10px; }
+}
+@container (max-width: 540px) {
+  .is-codex .reader-header {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 276px) minmax(max-content, 1fr);
+    min-height: 48px;
+    column-gap: 6px;
+  }
+  .is-codex .destiny-brand span { display: none; }
+}
+@container (max-width: 455px) {
+  .is-codex .reader-nav > button:not(.btn) { font-size: 11px; }
+  .is-codex .desktop-composer { gap: 4px; padding-block: 6px 4px; }
+  .is-codex .desktop-composer .composer-row { padding: 6px 7px 6px 11px; }
+  .is-codex .desktop-composer .composer-send { padding-inline: 10px; }
+  .is-codex .script-shortcuts > .btn { padding-block: 2px; }
+}
+@container (max-width: 379px) {
+  .is-codex .reader-nav > button > svg:first-child { display: none; }
+}
+@container (max-width: 339px) {
+  .is-codex .reader-actions button:not(.btn) { width: 30px; }
+  .is-codex .desktop-composer .composer-send svg { display: none; }
+}
+@container (max-width: 295px) {
+  .is-codex .reader-nav { grid-template-columns: repeat(4, 1fr); }
+  .is-codex .reader-nav > button > svg { display: none; }
+  .is-codex .destiny-brand img { width: 26px; }
+  .is-codex .reader-actions button:not(.btn) { width: 26px; }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "poem-of-destiny",
+  "version": "1.0.0",
+  "description": "连接本机命定之诗独立版，在 Codex 侧栏、桌面窗口和已配对手机上共用一个存档。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "命定之诗",
+    "shortDescription": "输入 /pod 打开命定之诗独立版",
+    "longDescription": "使用同一份资料库，按需选择 API 或 Codex 写手。",
+    "brandColor": "#294673",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "/pod"
+    ],
+    "logo": "./assets/pod.png",
+    "composerIcon": "./assets/pod.png"
+  }
+}

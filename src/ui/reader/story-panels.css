@@ -1,0 +1,82 @@
+.story-character-card,
+.story-action-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.story-character-slot { display: none; }
+.story-character-card:has(.char-info-runtime-host:not(:empty)) > .story-character-slot { display: block; }
+.story-character-card:has(.char-info-runtime-host:not(:empty)) > [data-char-info] { display: none; }
+
+.story-character-card > [data-char-info],
+.story-action-card > details {
+  font-size: var(--prose-font-size);
+  line-height: 1.7;
+  background: var(--ink-surface);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-border-strong);
+  padding: 12px 16px;
+}
+.story-character-card > header[data-char-info] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(115deg, var(--ink-accent-soft), var(--ink-surface));
+  color: var(--ink-accent);
+  letter-spacing: .12em;
+}
+.story-character-card > header strong {
+  color: var(--ink-text-bright);
+  font: 700 1.3em var(--font-serif);
+  letter-spacing: .04em;
+}
+.story-character-card > .story-character-fields {
+  border-radius: 0 0 12px 12px;
+  border-top: 0;
+}
+.story-sheet-fact {
+  display: inline-block;
+  margin: 0 18px 5px 0;
+  max-width: 100%;
+}
+.story-character-fields b,
+.story-action-row b {
+  font-weight: 500;
+  color: var(--ink-accent);
+  margin-right: .65em;
+}
+.story-sheet-stats,
+.story-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 7px 0;
+  font-variant-numeric: tabular-nums;
+}
+.story-sheet-stats span {
+  background: var(--ink-accent-soft);
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+.story-sheet-section,
+.story-action-row { border-top: 1px solid var(--ink-border); }
+.story-sheet-section summary,
+.story-action-card summary {
+  cursor: pointer;
+  color: var(--ink-text-bright);
+  padding: 6px 0;
+  font-weight: bold;
+}
+.story-sheet-section small { margin-left: 8px; color: var(--ink-accent); }
+.story-sheet-entry { padding: 3px 0 10px; }
+.story-sheet-entry + .story-sheet-entry { padding-top: 10px; border-top: 1px dashed var(--ink-border-strong); }
+.story-action-card > details {
+  border-left: 3px solid var(--ink-accent);
+  border-radius: 8px;
+  padding-block: 4px;
+}
+.story-action-card > details + details { margin-top: 6px; }

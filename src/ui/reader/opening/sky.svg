@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 224" fill="none">
+  <defs>
+    <path id="star" d="M0 -9Q.65 -1 7 0Q.65 1 0 9Q-.65 1 -7 0Q-.65 -1 0 -9" fill="#ffe3ad"/>
+    <g id="ticks" stroke-width=".85">
+      <path d="M0 -105v11M0 105V94M-105 0h11M105 0H94"/>
+      <path d="M0 -91V91M-91 0H91" opacity=".34" stroke-width=".6"/>
+    </g>
+    <g id="spoke"><path d="M0 -86 6 -9 0 0 -6 -9Z" fill="#a5c6ff" fill-opacity=".12"/><path d="M0 -86V0"/></g>
+  </defs>
+  <g transform="translate(150 112) rotate(24)" stroke="#a0bdec" stroke-opacity=".72" stroke-width=".65">
+    <circle r="149"/><circle r="143" stroke-dasharray="1 7"/><circle r="111"/><circle r="106"/>
+    <circle r="102" stroke-dasharray=".6 3.85" stroke-width="4"/><circle r="92"/>
+    <circle r="78" stroke-dasharray="2 5"/><circle r="61"/><circle r="33"/><circle r="18"/>
+    <use href="#ticks"/><use href="#ticks" transform="rotate(15)"/><use href="#ticks" transform="rotate(30)"/>
+    <use href="#ticks" transform="rotate(45)"/><use href="#ticks" transform="rotate(60)"/><use href="#ticks" transform="rotate(75)"/>
+    <use href="#spoke"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(270)"/>
+    <path d="M-166 34Q-45 -126 156 36M-125 -64Q38 -94 151 69M-71 126Q-39 6 108 -92"/>
+    <path d="M-57 -57 0 -28 57 -57 28 0 57 57 0 28 -57 57 -28 0Z" stroke="#f8dba4"/>
+  </g>
+  <g stroke="#c6dbff" stroke-width=".65" opacity=".67">
+    <path d="m272 68 37 -29 38 14 63 -24 67 45 -52 -2 -15 -43m-63 24 23 39 55 -20M21 191l59 -27 95 23 126 -26 123 26 36 -34 58 26 47 -65" />
+  </g>
+  <g fill="#cee2ff"><circle cx="272" cy="68" r="2"/><circle cx="347" cy="53" r="2.5"/><circle cx="370" cy="92" r="2"/>
+    <circle cx="425" cy="72" r="2.7"/><circle cx="477" cy="74" r="1.6"/><circle cx="80" cy="164" r="2"/>
+    <circle cx="175" cy="187" r="2.5"/><circle cx="301" cy="161" r="1.8"/><circle cx="424" cy="187" r="2"/>
+    <circle cx="518" cy="179" r="2.5"/><circle cx="565" cy="114" r="1.8"/>
+  </g>
+  <use href="#star" x="309" y="39"/><use href="#star" x="410" y="29"/><use href="#star" x="460" y="153"/>
+  <use href="#star" x="21" y="191"/><use href="#star" x="150" y="112"/>
+</svg>

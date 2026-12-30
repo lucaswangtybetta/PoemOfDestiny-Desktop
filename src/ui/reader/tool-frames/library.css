@@ -1,0 +1,200 @@
+/* Scope the plugin's palette to siblings of the character sheet. In
+   particular .char-info-library-viewer keeps the plugin's own inherited
+   theme, color scheme and type. Nothing here targets a .viewer-root. */
+.char-info-library-host :is(
+  .char-info-character-library-header,
+  .char-info-library-list-dialog,
+  .char-info-library-header,
+  .char-info-library-viewer-mobile-dock,
+  .char-info-character-library-body > .manager-root.library-mode
+),
+.char-info-settings-host .char-info-settings-backdrop {
+  color-scheme: var(--tf-scheme);
+  --ci-bg: var(--tf-bg);
+  --ci-header: var(--tf-header);
+  --ci-input: var(--tf-header);
+  --ci-surface: var(--tf-surface);
+  --ci-surface-soft: var(--tf-surface-2);
+  --ci-surface-raised: var(--tf-surface-2);
+  --ci-border: var(--tf-border);
+  --ci-border-strong: var(--tf-border-strong);
+  --ci-text: var(--tf-text-bright);
+  --ci-text-secondary: var(--tf-text);
+  --ci-text-muted: var(--tf-text-muted);
+  --ci-primary: var(--tf-glow);
+  --ci-primary-strong: var(--tf-glow);
+  --ci-primary-soft: var(--tf-choice);
+  --ci-primary-rgb: var(--tf-rgb);
+  --ci-on-primary: var(--tf-header);
+  --ci-success: var(--tf-positive);
+  --ci-danger: var(--tf-danger);
+  --ci-warning: var(--tf-warn);
+  --ci-affinity: var(--tf-affinity);
+  --ci-shadow: var(--tf-menu-shadow);
+  --ci-overlay: var(--tf-veil);
+  font-family: var(--tf-ui-face);
+  color: var(--tf-text);
+  accent-color: var(--tf-toggle-on);
+  scrollbar-color: var(--tf-border-strong) transparent;
+}
+
+.char-info-library-host .char-info-character-library-backdrop {
+  background: var(--tf-veil);
+}
+.char-info-library-host .char-info-character-library,
+.char-info-settings-host .char-info-settings-dialog {
+  border-color: var(--tf-border-strong);
+  background: var(--tf-bg);
+  box-shadow: 0 18px 64px var(--tf-menu-shadow);
+}
+.char-info-library-host .char-info-character-library-header,
+.char-info-settings-host .char-info-settings-dialog > header {
+  border-bottom-color: var(--tf-edge);
+  background: var(--tf-banner);
+}
+.char-info-library-host .char-info-character-library-title h2,
+.char-info-settings-host .char-info-settings-dialog h2 {
+  font-family: var(--tf-gate-ink);
+  font-weight: 600;
+  color: var(--tf-text-bright);
+  letter-spacing: .07em;
+}
+.char-info-library-host .char-info-character-library-title h2::before,
+.char-info-settings-host .char-info-settings-dialog h2::before {
+  display: inline-block;
+  content: "";
+  width: .44em;
+  height: .44em;
+  margin: 0 .62em .14em .1em;
+  transform: rotate(45deg);
+  background: var(--tf-glow);
+  box-shadow: 0 0 0 3px var(--tf-soft);
+}
+
+.char-info-library-host .char-info-library-source-switch {
+  background: var(--tf-header);
+  border-color: var(--tf-border-strong);
+  border-radius: 8px;
+}
+.char-info-library-host .char-info-library-source-switch button {
+  font: 500 13px/1.45 var(--tf-ui-face);
+  letter-spacing: .035em;
+}
+.char-info-library-host .char-info-library-source-switch button.active {
+  color: var(--tf-text-bright);
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--tf-choice), var(--tf-surface-2));
+  box-shadow: inset 0 -2px var(--tf-glow);
+}
+.char-info-library-host .char-info-character-library-actions button,
+.char-info-library-host .char-info-library-header-actions button {
+  border-color: var(--tf-border);
+  color: var(--tf-quote-text);
+  background: var(--tf-surface);
+  border-radius: 8px;
+}
+.char-info-library-host :is(.char-info-character-library-actions, .char-info-library-header-actions) button:hover:enabled,
+.char-info-library-host .char-info-library-source-switch button:hover:not(.active) {
+  color: var(--tf-text-bright);
+  background-color: var(--tf-choice);
+  border-color: var(--tf-edge);
+}
+.char-info-library-host .manager-root.library-mode :is(.character-race-filter, .character-order-select) {
+  white-space: nowrap;
+}
+.char-info-library-host .manager-root.library-mode :is(.character-race-filter, .character-order-select) select {
+  flex: 1 1 0;
+}
+.char-info-library-host .char-info-library-current-viewer { background: var(--tf-bg); }
+.char-info-library-host .char-info-library-header {
+  background: var(--tf-header);
+  border-color: var(--tf-border);
+}
+.char-info-library-host .char-info-library-header h2 {
+  font-family: var(--tf-gate-ink);
+  font-weight: 600;
+}
+.char-info-library-host .char-info-library-header h2::before {
+  border-radius: 0;
+  width: 2px;
+  height: 75%;
+  background: var(--tf-glow);
+  box-shadow: none;
+}
+.char-info-library-host .char-info-library-header-actions {
+  border-color: transparent;
+  background: transparent;
+}
+.char-info-library-host .char-info-library-list-dialog {
+  background: linear-gradient(160deg, var(--tf-header), var(--tf-bg) 54%);
+  border-color: var(--tf-border);
+}
+.char-info-library-host .char-info-library-list-controls input {
+  border-radius: 7px;
+  border-color: var(--tf-border-strong);
+  color: var(--tf-text-bright);
+  background: var(--tf-surface);
+  font: 400 13px/1.5 var(--tf-ui-face);
+}
+.char-info-library-host .char-info-library-list-controls input::placeholder {
+  color: var(--tf-text-dim);
+}
+.char-info-library-host .char-info-library-filters button {
+  padding-inline: 13px;
+  font-weight: 500;
+}
+.char-info-library-host .char-info-library-filters button.active {
+  color: var(--tf-glow);
+  border-color: var(--tf-edge);
+  background: var(--tf-soft);
+}
+.char-info-library-host .char-info-library-list > button {
+  border-color: var(--tf-border);
+  border-radius: 9px;
+  background: var(--tf-surface);
+}
+.char-info-library-host .char-info-library-list > button:hover:not(.active) {
+  background: var(--tf-hover);
+  border-color: var(--tf-border-strong);
+}
+.char-info-library-host .char-info-library-list > button.active {
+  background: linear-gradient(105deg, var(--tf-choice), var(--tf-surface-2));
+  border-color: var(--tf-edge);
+  box-shadow: inset 3px 0 var(--tf-glow);
+}
+.char-info-library-host .char-info-library-avatar {
+  font-family: var(--tf-gate-ink);
+  border-color: var(--tf-edge);
+  background: var(--tf-soft);
+}
+.char-info-library-host .char-info-library-list-copy strong {
+  font: 600 15px/1.35 var(--tf-gate-ink);
+  letter-spacing: .04em;
+}
+.char-info-library-host .char-info-library-list-copy small,
+.char-info-library-host .char-info-library-presence {
+  font: 400 12px/1.35 var(--tf-ui-face);
+}
+.char-info-library-host .char-info-library-presence { padding: 2px 8px; }
+.char-info-library-host .char-info-library-presence.away {
+  color: var(--tf-text-muted);
+  background: color-mix(in srgb, var(--tf-text-muted) 12%, transparent);
+}
+.char-info-library-host .char-info-library-list-dialog .char-info-library-mobile-dock,
+.char-info-library-host .char-info-library-viewer-mobile-dock {
+  border-color: var(--tf-border);
+  background: var(--tf-header);
+}
+.char-info-library-host .char-info-library-list-dialog .char-info-library-mobile-dock .primary,
+.char-info-library-host .char-info-library-viewer-mobile-dock .primary {
+  border-color: var(--tf-edge);
+  color: var(--tf-glow);
+  background: var(--tf-surface-2);
+  box-shadow: 0 -5px 16px var(--tf-menu-shadow);
+}
+.char-info-library-host :is(.char-info-character-library-header, .char-info-library-header,
+  .char-info-library-list-dialog, .char-info-library-viewer-mobile-dock, .manager-root.library-mode)
+  :is(button, select, input):focus-visible {
+  outline: 2px solid var(--tf-glow);
+  outline-offset: -2px;
+}

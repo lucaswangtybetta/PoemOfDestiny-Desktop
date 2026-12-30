@@ -1,0 +1,116 @@
+/* The viewport stays between the reader's tabs and composer, even when
+   the shortcut row wraps or the sidebar changes size. */
+.reader-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-stage > .chat-stream[inert] {
+  visibility: hidden;
+  isolation: isolate;
+}
+
+.floor-editor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+  background: var(--ink-bg);
+  color: var(--ink-text-bright);
+}
+
+.floor-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 2px;
+}
+
+.floor-editor-bar > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+
+.floor-editor-bar > .btn {
+  flex: none;
+  min-height: 29px;
+  padding: 3px 13px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.floor-editor-note {
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--ink-accent);
+}
+
+.floor-editor > .textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(8px, 1.2vw, 16px);
+  font-size: max(14px, var(--prose-font-size));
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+  tab-size: 2;
+  resize: none;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.floor-editor.field-quick-edit {
+  color: var(--ff-ink);
+  background: var(--ff-paper);
+  border-radius: 8px;
+  padding: clamp(5px, 1vw, 12px);
+  box-shadow: inset 0 0 0 1px var(--ff-line);
+}
+
+.field-quick-edit .floor-editor-bar > span {
+  color: var(--ff-accent);
+}
+.field-quick-edit .floor-editor-bar > button {
+  border: 1px solid var(--ff-line);
+  color: var(--ff-accent);
+  background: var(--ff-blend);
+  border-radius: 5px;
+}
+.field-quick-edit .floor-editor-bar > .btn-primary {
+  background: var(--ff-accent);
+  color: var(--ff-paper);
+}
+.field-quick-edit .field-hint {
+  color: var(--ff-note);
+}
+.field-quick-edit .field-error {
+  color: var(--ff-down);
+}
+.field-quick-edit > textarea.textarea {
+  color: var(--ff-ink);
+  border: 1px solid var(--ff-line);
+  background: var(--ff-dawn);
+  border-radius: 6px;
+  caret-color: var(--ff-ink);
+}
+.field-quick-edit > textarea.textarea:focus {
+  outline: 1px solid var(--ff-dim);
+  outline-offset: -1px;
+}
+.field-quick-edit > textarea::selection {
+  background: var(--ff-accent);
+  color: var(--ff-paper);
+}

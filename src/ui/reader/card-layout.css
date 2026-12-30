@@ -1,0 +1,262 @@
+/* These cards have oversized decorative layers. Scrolling to a replay
+   switch must never scroll the clipped artwork inside its own border. */
+body :is(.revue-stage-card, .revue-card, .opera-card) {
+  overflow: clip;
+}
+/* All four scene buttons should stay legible throughout the curtain effects. */
+:is(.revue-stage-card, .revue-card, .opera-card) .replay-switch {
+  opacity: 1;
+  background: rgb(13 9 16 / 86%);
+  border-color: currentColor;
+  z-index: 510;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+}
+:is(.revue-stage-card, .revue-card, .opera-card) .replay-switch > :is(span, .switch-icon) {
+  font: bold 19px/1 sans-serif;
+  color: inherit;
+}
+/* On small screens the reward template sets 100vh plus two 15px
+   margins. An auto-height message would otherwise grow 30px per frame. */
+@media (max-width: 600px) {
+  #gate-root.gate-root {
+    min-height: clamp(440px, 130vw, 750px);
+  }
+  #gate-root .reward-container {
+    margin-top: 24px;
+    padding-inline: clamp(8px, 4vw, 20px);
+  }
+  #gate-root .skill-orb {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+#modal-backdrop .modal-card #modal-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+/* Fit the portrait, play/pause and album controls on one line. */
+@media (max-width: 600px) {
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix .music-station:has(#record-btn.revealed) {
+    margin-left: clamp(6px, 3vw, 18px);
+  }
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix #record-btn.revealed {
+    width: clamp(42px, 14vw, 60px);
+    height: clamp(42px, 14vw, 60px);
+    margin: 0 9px 0 0;
+    flex-shrink: 0;
+  }
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix #track-btn[data-reader-action="music-menu"] {
+    width: clamp(78px, 30vw, 140px);
+  }
+  /* The rotated label extends below the visible tape. Leave both controls
+     below its hit area, even at the smallest sidebar width. */
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix > .outer-collapse[open]:has(#record-btn.revealed) {
+    margin-top: 69px;
+  }
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix > .outer-collapse[open]:has(#record-btn.revealed) > .flower-btn {
+    top: -63px;
+  }
+  html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix .left-mech-panel:has(#record-btn.revealed) {
+    padding-top: 26px;
+  }
+}
+
+/* Make room for the whole letter tab, including its rotated tape label. */
+html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix > .outer-collapse[open] {
+  margin-top: 58px;
+}
+html:not([data-dream-theme="summer"], [data-dream-theme="ink"]) .wrapper-v9-fix > .outer-collapse[open] > .flower-btn {
+  right: 16px;
+}
+
+/* The summer radio originally expands downwards over the first paragraph. */
+@media (max-width: 600px) {
+  html[data-dream-theme="summer"] .wrapper-v9-fix .left-mech-panel:has(#record-btn.revealed) {
+    inset: 7px auto auto 9px;
+    width: min(164px, calc(100% - 86px));
+    height: 51px;
+    padding: 0;
+  }
+  html[data-dream-theme="summer"] .wrapper-v9-fix .music-station:has(#record-btn.revealed) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+  }
+  html[data-dream-theme="summer"] .wrapper-v9-fix #record-btn.revealed {
+    flex: 0 0 58px;
+    height: 48px;
+    margin: 0;
+  }
+  html[data-dream-theme="summer"] .wrapper-v9-fix #record-btn.is-playing::before,
+  html[data-dream-theme="summer"] .wrapper-v9-fix #record-btn.is-playing::after {
+    width: 5px;
+    height: 5px;
+    top: 24px;
+    left: 16px;
+  }
+  html[data-dream-theme="summer"] .wrapper-v9-fix #record-btn.is-playing::after { left: 26px; }
+  html[data-dream-theme="summer"] .wrapper-v9-fix #track-btn[data-reader-action="music-menu"] {
+    position: static;
+    width: min(91px, calc(100% - 64px));
+  }
+}
+
+/* Ink hides the portrait panel. Keep just the native player in the margin. */
+html[data-dream-theme="ink"] .wrapper-v9-fix .outer-collapse[open]:has(#record-btn.revealed) {
+  margin-top: 58px;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix .left-mech-panel:has(#record-btn.revealed) {
+  display: block !important;
+  position: absolute;
+  inset: -49px auto auto 0;
+  width: auto;
+  height: 42px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix .left-mech-panel:has(#record-btn.revealed) > :not(.music-station) {
+  display: none;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix .music-station:has(#record-btn.revealed) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  width: auto;
+  margin: 0;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix #record-btn.revealed {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix #track-btn[data-reader-action="music-menu"] {
+  color: #374b40;
+  background: #f5eedb;
+  border: 1px solid #b4a080;
+  width: 90px;
+  height: 30px;
+  margin: 0;
+}
+/* Some versions omit the ink theme's chime image, leaving an invisible summary. */
+html[data-dream-theme="ink"] .wrapper-v9-fix .outer-collapse > .flower-btn:not(:has(.jn-summary-img)) {
+  inset: -43px 0 auto auto !important;
+  width: 62px !important;
+  height: 30px !important;
+  color: #f5eedb !important;
+  background: #923e30 !important;
+  border: 1px solid #b9735f !important;
+  border-radius: 3px !important;
+  font: 13px/28px serif;
+  text-align: center;
+  filter: none !important;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix .outer-collapse:not([open]) > .flower-btn:not(:has(.jn-summary-img)) {
+  position: relative !important;
+  inset: auto !important;
+  margin-inline: auto !important;
+}
+html[data-dream-theme="ink"] .wrapper-v9-fix .outer-collapse > .flower-btn:not(:has(.jn-summary-img))::after { content: "展开"; }
+html[data-dream-theme="ink"] .wrapper-v9-fix .outer-collapse[open] > .flower-btn:not(:has(.jn-summary-img))::after { content: "收起"; }
+
+/* The ticket's fold control belongs in the date strip, above the title. */
+.et-layout-wrap-v9 > .et-fold-check-v9:not(:checked) + .et-stamp-real-v9 {
+  top: -21px;
+  right: 14px;
+}
+
+
+/* Keep the entire status navigation visible on a phone-sized pane.
+   Target the tab list, not a card's other scrolling lists or map. */
+@media (max-width: 430px) {
+  [class*="TabBar-module__tabBar"] { padding-inline: 3px !important; }
+  [class*="TabBar-module__tabBar"] > [class*="__list"] {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0,1fr);
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  [class*="TabBar-module__tabBar"] > [class*="__list"] > button {
+    flex-direction: column;
+    min-width: 0 !important;
+    padding: 7px 1px 6px !important;
+    gap: 4px;
+  }
+}
+@media (max-width: 292px) {
+  [class*="TabBar-module__tabBar"] > [class*="__list"] {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+/* Include the artwork's vertical margins in the height measured by the
+   frame. Collapsed margins otherwise crop the lower ornament. */
+body > :has(> .succubus-seal-wrapper) {
+  display: flow-root;
+}
+
+/* The dialogue reserves a badge column on every wrapped line. In a
+   narrow pane leave that space on the name line only. */
+@media (max-width: 680px) {
+  .succubus-seal-wrapper .char-name-row {
+    padding-right: 0 !important;
+  }
+  .succubus-seal-wrapper:has(.hunt-trigger-badge:not([hidden])) .char-name {
+    margin-right: clamp(0px, 100% - 72px, 104px);
+  }
+  .succubus-seal-wrapper .fate-lovers-box.active {
+    flex-basis: 100%;
+    margin-left: 0;
+    min-width: 0;
+    max-width: min(100%, 280px);
+  }
+  .succubus-seal-wrapper .darling-sub-text {
+    white-space: normal;
+    text-align: center;
+  }
+}
+/* The original toggle fades out after opening, but still handles closing. */
+.succubus-seal-wrapper .darling-toggle-wrapper {
+  min-height: 21px;
+  max-width: 100%;
+}
+.succubus-seal-wrapper .darling-toggle-wrapper.collapsed::after {
+  content: "收起 ⌃";
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  font: 12px/1.3 sans-serif;
+  color: #ffafd0;
+}
+.succubus-seal-wrapper .fate-hearts-track {
+  min-width: 0;
+  margin-inline: 0;
+  padding-inline: 5px;
+}
+.succubus-seal-wrapper .fate-nav-arrow {
+  min-width: 23px;
+}
+.succubus-seal-wrapper .fate-lovers-box:not(.active) {
+  height: 0;
+}
+.succubus-seal-wrapper .fate-lovers-box.active .fate-empty-contract-hint {
+  white-space: normal;
+  padding: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+.succubus-seal-wrapper .fate-lovers-box:has(.fate-empty-contract-hint) .fate-nav-arrow {
+  display: none;
+}

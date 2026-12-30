@@ -1,0 +1,113 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {chromium} from 'playwright-core';
+import {setTimeout as delay} from 'node:timers/promises';
+const app=path.resolve(process.env.POD_VERIFY_APP || process.env.POD_TEST_PACKAGE || 'release/PoemOfDestiny-win32-x64/resources/app');
+const mod=f=>import(pathToFileURL(path.join(app,'dist',f)).href);
+const {TavernStorage}=await mod('core/storage.js');
+const {seedFirstLibrary}=await mod('pod/starter.js');
+const {ensureCore}=await mod('pod/client.js');
+fs.mkdirSync('data',{recursive:true});
+const home=fs.mkdtempSync(path.resolve('data/pod-included-'));
+process.env.POD_HOME=home;
+process.env.POD_PORT=String(46400+Math.floor(Math.random()*1000));
+const store=new TavernStorage(path.join(home,'Library'));
+store.saveConfig({activeCardId:null,activePresetId:null,userName:'旧玩家名',enabled:true});
+fs.writeFileSync(path.join(store.rootDir,'reader-writer.local.json'),JSON.stringify({revision:1,provider:'openai',model:'fixture'}));
+const original=fs.readFileSync(path.join(store.rootDir,'reader-writer.local.json'));
+const other=new TavernStorage(path.join(home,'Not active'));
+seedFirstLibrary(other);
+const p=other.getPreset(other.getConfig().activePresetId);
+assert.equal(other.getConfig().writerLeaseMaxContextTokens,200000);
+const actionId='e8ead062-215f-419a-bfe1-95620672533b';
+const actions=p.prompts.find(item=>item.identifier===actionId);
+const assistant=p.tavernHelperScripts.find(script=>script.enabled && script.data?.managed_values);
+assert.equal(actions?.enabled,true);
+assert.equal(assistant?.data.managed_values.narration_person,'third');
+assert.equal(p.prompts.find(item=>item.name.includes('叙事人称'))?.enabled,true);
+actions.enabled=false;
+assistant.data.managed_values.narration_person='first';
+other.savePreset(p);
+other.saveConfig({writerLeaseMaxContextTokens:50000});
+seedFirstLibrary(other);
+const edited=other.getPreset(p.id);
+assert.equal(edited.prompts.find(item=>item.identifier===actionId).enabled,false);
+assert.equal(edited.tavernHelperScripts.find(script=>script.id===assistant.id).data.managed_values.narration_person,'first');
+assert.equal(other.getConfig().writerLeaseMaxContextTokens,50000);
+console.log('PASS new library defaults and preservation of custom action, voice and context choices');
+other.savePreset({...p,prompts:[],name:'自定义改过'});
+other.saveConfig({activeCardId:null});
+other.deleteCard('pod-destiny-v4-3');
+seedFirstLibrary(other);
+assert.equal(other.getPreset(p.id).name,'自定义改过');
+assert.equal(other.getConfig().activeCardId,null);
+assert.equal(other.listCards().length,0);
+const old=new TavernStorage(path.join(home,'Active story'));
+old.saveCard({id:'pod-starlight-port',name:'先前的示例',tags:[],firstMessage:'海港'});
+old.saveConfig({activeCardId:'pod-starlight-port',userName:'不切档'});
+fs.mkdirSync(path.join(old.rootDir,'stories'));
+fs.writeFileSync(path.join(old.rootDir,'stories/pod-starlight-port.jsonl'),'{}\n');
+seedFirstLibrary(old);
+assert.equal(old.getConfig().activeCardId,'pod-starlight-port');
+assert.equal(old.getConfig().activePresetId,null);
+assert.equal(old.listCards().length,2);
+assert.equal(old.listPresets().length,1);
+seedFirstLibrary(old);
+assert.equal(old.listCards().length,2);
+const link=await ensureCore('desktop',path.join(app,'runtime/node.exe'));
+let browser;
+try{
+ const cfg=store.getConfig();
+ assert.equal(cfg.activeCardId,'pod-destiny-v4-3');assert.equal(cfg.activePresetId,'pod-prime-2-4-2');
+ assert.equal(cfg.userName,'旧玩家名');
+ assert(original.equals(fs.readFileSync(path.join(store.rootDir,'reader-writer.local.json'))));
+ assert.equal(store.getCard(cfg.activeCardId).embeddedLorebook.entries.length,559);
+ assert.equal(store.getPreset(cfg.activePresetId).prompts.length,112);
+ console.log('PASS upgrade preserves identity, API and edits, adds resources to a library with an existing config.');
+ browser=await chromium.launch({executablePath:['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p)),headless:true,args:['--no-proxy-server']});
+ const page=await browser.newPage({viewport:{width:1240,height:820}});
+ page.setDefaultTimeout(10000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message.slice(0,90)));
+ await page.goto(link.state.url);
+ const btn=name=>page.getByRole('button',{name,exact:true});
+ await btn('开始新游戏').click();await btn('直接开始').click();
+ await page.locator('#send_textarea').waitFor({state:'attached'});
+ await page.locator('#chat').getByText(/开场白.*命定之诗/).first().waitFor();
+ assert(await page.locator('#chat').innerText().then(s=>s.includes('1/3')));
+ // The built-in loader can need remote resources. No API request or story text is sent.
+ for(let i=0;i<80;i++) {
+   if((await Promise.all(page.frames().slice(1).map(f=>f.locator('body').innerText({timeout:450}).catch(()=>'')))).some(s=>s.includes('环境检查')&&s.includes('MVU'))) break;
+   await delay(200);
+ }
+ const rendered = await Promise.all(page.frames().slice(1).map(f=>f.locator('body').innerText({timeout:450}).catch(()=>'')));
+ assert(rendered.some(s=>s.includes('环境检查')&&s.includes('MVU')),'opening did not load');
+ await page.screenshot({path:path.join(home,'opening.png')});
+ assert.deepEqual(errors,[]);
+ console.log('PASS desktop opens the built-in game on an upgraded library. Existing saves and edits preserved.');
+} finally { await browser?.close(); await link.channel.call('shutdown').catch(()=>{}); link.channel.close(); }
+
+// Reproduce a library with an installation receipt, a deleted card and an
+// edited preset. Only the user's Start click should bring back the missing card.
+const repair=path.join(home,'Recovery');
+fs.cpSync(other.rootDir,path.join(repair,'Library'),{recursive:true});
+process.env.POD_HOME=repair;
+process.env.POD_PORT=String(Number(process.env.POD_PORT)+2);
+const empty=new TavernStorage(path.join(repair,'Library'));
+const fresh=await ensureCore('desktop',path.join(app,'runtime/node.exe'));
+try {
+  assert.equal(empty.listCards().length,0);
+  browser=await chromium.launch({executablePath:['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p)),args:['--no-proxy-server']});
+  const page=await browser.newPage({viewport:{width:390,height:760}});
+  page.setDefaultTimeout(12000);
+  await page.goto(fresh.state.url);
+  const btn=name=>page.getByRole('button',{name,exact:true});
+  await btn('开始新游戏').click();
+  await btn('直接开始').waitFor();
+  assert.equal(empty.getConfig().activeCardId,'pod-destiny-v4-3');
+  assert.equal(empty.getCard('pod-destiny-v4-3').embeddedLorebook.entries.length,559);
+  assert.equal(empty.getPreset(p.id).name,'自定义改过');
+  assert.equal(empty.listPresets().length,1);
+  console.log('PASS Start restores deleted built-in without overwriting an edited preset');
+} finally { await browser?.close(); await fresh.channel.call('shutdown').catch(()=>{}); fresh.channel.close(); }

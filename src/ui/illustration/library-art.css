@@ -1,0 +1,102 @@
+/* Modified for PoemOfDestiny-Desktop. See NOTICE.md for licensing. */
+/* Current-chat rows are owned by the character manager. Keep its original
+   button as the first grid cell and reserve the second for a real button. */
+.char-info-library-host .char-info-library-list:has(> .art-profile-column) {
+  grid-template-columns: minmax(0, 1fr) 110px;
+  column-gap: 0;
+  grid-auto-flow: row;
+}
+.char-info-library-host .char-info-library-list:has(> .art-profile-column) > button {
+  grid-column: 1;
+  min-width: 0;
+  border-radius: 9px 0 0 9px;
+  border-right: 0;
+  column-gap: 8px;
+}
+.char-info-library-host .char-info-library-list:has(> .art-profile-column) > button .char-info-library-avatar {
+  max-width: 42px;
+  max-height: 42px;
+}
+.char-info-library-host .art-profile-column { display: contents; }
+.char-info-library-host .art-profile-cell {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--tf-text-muted);
+  font: 400 11px/1.35 var(--tf-ui-face);
+  white-space: nowrap;
+}
+.char-info-library-host .art-profile-column .art-profile-cell {
+  background: var(--tf-header);
+  border: 1px solid var(--tf-border);
+  border-radius: 0 9px 9px 0;
+  padding: 5px;
+}
+.char-info-library-host .art-profile-cell:is([data-archive="local"], [data-archive="shared"]) span {
+  color: var(--tf-positive);
+}
+.char-info-library-host .art-profile-cell[data-archive="error"] span { color: var(--tf-danger); }
+.char-info-library-host .art-profile-cell button {
+  /* The plugin leaves the header transparent to taps outside its controls. */
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  min-height: 29px;
+  height: auto;
+  padding: 4px 3px;
+  border-radius: 6px;
+  background: var(--tf-soft);
+  border: 1px solid var(--tf-edge);
+  color: var(--tf-glow);
+  font: 500 12px/1.35 var(--tf-ui-face);
+  cursor: pointer;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.char-info-library-host .art-profile-cell button svg { flex: 0 0 13px; height: 13px; width: 13px; }
+.char-info-library-host .art-profile-cell button:not(:disabled):hover {
+  background: var(--tf-choice);
+  color: var(--tf-text-bright);
+  border-color: var(--tf-glow);
+}
+.char-info-library-host .art-profile-cell button:disabled { cursor: wait; opacity: .74; }
+.char-info-library-host .art-profile-selected {
+  margin-left: auto;
+  flex: 0 0 102px;
+}
+.char-info-library-host .char-info-library-header:has(.art-profile-selected) {
+  column-gap: 8px;
+}
+.char-info-library-host .char-info-library-header:has(.art-profile-selected) .char-info-library-header-actions {
+  order: 2;
+  margin-left: 0;
+}
+.char-info-library-host .char-info-library-header:has(.art-profile-message) { flex-wrap: wrap; }
+.char-info-library-host .art-profile-message {
+  order: 3;
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  min-width: 0;
+}
+.char-info-library-host .art-profile-error {
+  color: var(--tf-danger);
+  font: 400 12px/1.5 var(--tf-ui-face);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 420px) {
+  .char-info-library-host .char-info-library-list:has(> .art-profile-column) > button {
+    padding-inline: 8px;
+    column-gap: 8px;
+  }
+  .char-info-library-host .art-profile-cell button { min-height: 34px; }
+}

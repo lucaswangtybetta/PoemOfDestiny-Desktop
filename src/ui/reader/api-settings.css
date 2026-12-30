@@ -1,0 +1,205 @@
+/* Modified for PoemOfDestiny-Desktop. See NOTICE.md for licensing. */
+.is-codex .reader-feature-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink-border-strong);
+  border-radius: 9px;
+  background: var(--ink-accent-soft);
+  color: var(--ink-text);
+  font: 13px/1.6 var(--ui-face);
+}
+.is-codex .reader-feature-notice span { flex: 1 1 180px; }
+.is-codex .reader-feature-notice [role="alert"] { color: var(--ink-danger); }
+.is-codex .reader-feature-notice button { min-height: 36px; }
+
+/* The same section chooser opens above the composer and in both settings directories. */
+.api-settings {
+  width: min(100%, 980px);
+  margin-inline: auto;
+  color: var(--ink-text);
+  font: 14px/1.5 var(--ui-face);
+  white-space: normal;
+  container: api-settings / inline-size;
+}
+.api-settings > [hidden] { display: none; }
+.is-codex .api-settings > .reader-writer-picker { max-width: none; margin-bottom: 14px; }
+.api-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.api-sections button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 15px;
+  align-items: center;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ink-border);
+  border-radius: 10px;
+  font: 500 16px/1.45 var(--ui-face);
+  text-align: left;
+  color: var(--ink-text-bright);
+  background: linear-gradient(115deg, var(--ink-surface-2), var(--ink-surface));
+  cursor: pointer;
+}
+.api-sections button:hover {
+  border-color: var(--ink-border-strong);
+  background: var(--ink-surface-2);
+  color: var(--shine);
+}
+.api-sections button:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
+.api-section svg:first-child {
+  grid-row: 1 / 3;
+  color: var(--ink-accent);
+  width: 22px;
+  height: 22px;
+}
+.api-section small {
+  grid-column: 2;
+  color: var(--ink-text-muted);
+  font: 400 13px/1.4 var(--ui-face);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.api-section svg:last-child {
+  grid-area: 1 / 3 / 3 / 4;
+  color: var(--ink-quote-text);
+  transform: rotate(-90deg);
+}
+@container api-settings (max-width: 560px) {
+  .api-sections { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .api-sections button { padding: 14px; font-size: 15px; gap: 2px 12px; }
+}
+
+/* Keep both destinations one click away when a form is open. */
+.api-settings[data-api-section] .api-sections {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  grid-template-columns: 40px repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--ink-border-strong);
+  background: var(--ink-header);
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.api-settings[data-api-section] .api-sections button {
+  display: inline-flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 0;
+  padding: 6px;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  font: 500 14px/1.5 var(--ui-face);
+  color: var(--ink-quote-text);
+}
+.api-settings[data-api-section] .api-sections svg { color: inherit; width: 16px; height: 16px; }
+.api-settings[data-api-section] .api-sections button:hover { background: var(--ink-surface-2); }
+.api-settings[data-api-section] .api-sections [aria-expanded="true"] {
+  background: linear-gradient(transparent, var(--ink-accent-soft));
+  box-shadow: inset 0 -2px var(--ink-accent);
+  color: var(--ink-accent);
+}
+.api-writer .reader-writer-picker { margin-inline: auto; }
+.destiny-page .api-writer {
+  margin-inline: auto;
+  max-width: 692px;
+  padding: clamp(10px, 2.5cqi, 24px);
+  border: 1px solid var(--ink-border);
+  border-radius: 10px;
+  background: var(--ink-surface);
+}
+.is-codex .api-writer .codex-usage { max-width: none; }
+.is-codex .api-writer .reader-field { min-width: 0; border-bottom: 1px solid var(--ink-border); }
+/* Keep the footer outside the scrolling fields, including when the menu
+   has less height than the settings page. Short windows scroll as one. */
+@media (min-height: 501px) {
+  .api-settings[data-api-section="illustration"], .api-illustration:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+  .api-settings[data-api-section="illustration"] .api-sections { flex: none; }
+  .destiny-page .main-scroll > .api-settings[data-api-section="illustration"] { flex: 1 1 0; }
+  .reader-menu-api .api-settings[data-api-section="illustration"] {
+    height: 100%;
+  }
+  /* Give the fieldset a definite height so only its contents can scroll. */
+  .is-codex .reader-menu-api:has([data-api-section="illustration"]) {
+    height: var(--api-max-height);
+  }
+  .api-illustration .art-settings { flex: 1 1 auto; }
+  .api-illustration .art-settings fieldset { flex: 1 1 auto; overscroll-behavior: contain; }
+}
+@media (max-height: 500px) {
+  .api-illustration .art-settings { max-height: none; }
+  .api-illustration .art-settings fieldset { flex: none; overflow: visible; }
+}
+.api-settings :is(input,select,textarea,button,summary) { scroll-margin-block: 54px 10px; }
+
+.is-codex .reader-menu-api {
+  /* Anchor positioning already accounts for UI zoom and the toolbar height. */
+  --api-max-height: min(84dvh, calc(100% - 14px));
+  width: min(305px, calc(100% - 20px));
+  max-height: var(--api-max-height);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 5px;
+  overflow-y: auto;
+}
+.reader-menu-api .api-sections { gap: 2px; }
+.reader-menu-api .api-sections button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  gap: 3px 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+.reader-menu-api .api-sections button:hover { background: var(--lit); }
+.reader-menu-api .api-section small { font-size: 12px; }
+.reader-menu-api .api-section svg:first-child { width: 19px; height: 19px; }
+.is-codex .reader-menu-api:has([data-api-section]) {
+  width: min(380px, calc(100% - 20px));
+  padding: 0 10px 8px;
+}
+.is-codex .reader-menu-api:has([data-api-section="illustration"]) {
+  width: min(620px, calc(100% - 20px));
+}
+.reader-menu-api .api-settings[data-api-section] .api-sections {
+  margin: 0 -10px 8px;
+  padding: 4px 6px 0;
+}
+.reader-menu-api .api-illustration .art-settings { --a-indent: 11px; padding: 0; }
+@container api-settings (max-width: 330px) {
+  .api-settings[data-api-section] .api-sections { grid-template-columns: 32px repeat(2,minmax(0,1fr)); gap: 2px; }
+  .api-settings[data-api-section] .api-sections button { padding: 5px 2px; gap: 5px; font-size: 13px; }
+  .api-illustration .art-settings .art-footer { padding: 7px; }
+  .api-illustration .art-settings .art-footer .art-row { gap: 4px; }
+  .api-illustration .art-settings .art-key { flex-wrap: wrap; }
+  .api-illustration .art-settings .art-key label { flex-basis: 135px; }
+}
+@container api-settings (max-width: 265px) {
+  .api-settings[data-api-section] .api-section svg { display: none; }
+  .api-settings .api-writer .reader-field > span { flex: none; white-space: nowrap; font-size: 12px; }
+  .api-settings .api-writer .reader-field select { flex: 1; }
+  .api-illustration .art-settings .art-footer button { padding-inline: 5px; font-size: 12px; }
+  .api-illustration .art-settings .art-footer .art-row { gap: 2px; }
+  .api-illustration .art-settings .art-key label { flex-basis: 110px; }
+  .api-illustration .art-settings .art-default { width: 100%; }
+  .api-illustration .art-settings .art-default select { flex: 1; min-width: 0; }
+}
+@supports (position-area: top) {
+  .is-codex .reader-menu-api { margin-inline: 10px; }
+}
+@media (max-width: 680px) {
+  .is-codex .reader-menu-api:has([data-api-section]) { justify-self: center; }
+}

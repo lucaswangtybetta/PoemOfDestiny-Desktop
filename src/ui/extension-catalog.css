@@ -1,0 +1,115 @@
+.extension-catalog {
+  flex: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.extension-catalog-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--ink-text-bright);
+  text-align: start;
+  cursor: pointer;
+}
+
+.extension-catalog-toggle span {
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-quote-text);
+}
+
+.extension-catalog-toggle svg {
+  flex: none;
+  color: var(--ink-accent);
+}
+
+.extension-catalog-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.extension-catalog-toggle:hover { color: var(--ink-accent); }
+
+.extension-catalog p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.extension-catalog .extension-catalog-note {
+  color: var(--ink-quote-text);
+  font-size: 12px;
+}
+
+.extension-catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 10px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extension-catalog-list li {
+  min-width: 0;
+  border-top: 1px solid var(--ink-border);
+  padding-top: 9px;
+}
+
+.extension-catalog-heading,
+.extension-catalog-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+}
+
+.extension-catalog-heading {
+  justify-content: space-between;
+  color: var(--ink-text-bright);
+}
+
+.extension-catalog-heading .btn {
+  flex: none;
+  min-width: 76px;
+  min-height: 28px;
+}
+
+.extension-catalog-heading .btn:disabled { cursor: default; }
+.extension-catalog-heading .btn-primary:disabled { opacity: .55; }
+.extension-catalog-heading .btn[aria-busy="true"] { cursor: progress; opacity: 1; }
+
+.extension-catalog-heading .btn.is-installed {
+  border-color: transparent;
+  color: var(--ink-accent);
+  background: var(--ink-accent-soft);
+}
+
+.extension-catalog-source {
+  margin-block: 2px 4px;
+  color: var(--ink-quote-text);
+  font-size: 12px;
+}
+
+.extension-catalog-list a {
+  color: var(--ink-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-border-strong);
+}
+
+.extension-catalog-list a:hover { text-decoration-color: currentColor; }
+.extension-catalog [role="alert"] { color: var(--ink-danger-text, #e59488); }
+
+.extension-catalog-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  background: var(--ink-accent-soft);
+  padding: 8px;
+}
+
+.extension-catalog-confirm p { flex-basis: 100%; }

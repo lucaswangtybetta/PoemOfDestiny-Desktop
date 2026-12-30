@@ -1,0 +1,9 @@
+.art-settings .art-novel { display: grid; gap: 12px; min-width: 0; }
+.art-settings .art-novel > .art-row small { flex: 1; min-width: 120px; }
+.art-settings .nai-sizes { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.art-settings .nai-sizes button { display: grid; gap: 2px; padding: 8px 2px; white-space: normal; }
+.art-settings .nai-sizes button[aria-pressed=true] { border-color: #c7ac78; background: #b7914e22; color: #ffe1ac; }
+.art-settings .nai-sizes small { font-size: 11px; }
+.art-settings .nai-advanced summary { cursor: pointer; padding: 9px 0; color: var(--ink-text-bright,inherit); }
+.art-settings .nai-advanced .art-grid { padding: 6px 0; }
+.art-settings .nai-advanced :disabled { opacity: .65; }

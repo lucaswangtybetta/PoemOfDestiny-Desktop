@@ -1,0 +1,263 @@
+/* Modified for PoemOfDestiny-Desktop. See NOTICE.md for licensing. */
+.reader-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "identity navigation actions";
+  flex: none;
+  align-items: center;
+  column-gap: 12px;
+  padding-inline: 12px;
+  background: var(--ink-header);
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid var(--ink-border-strong);
+}
+
+.reader-identity {
+  grid-area: identity;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 9px;
+}
+
+.reader-identity img {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  outline: 1px solid var(--ink-border-strong);
+}
+
+.reader-identity > div { min-width: 0; }
+.reader-header .reader-home:not(.btn) {
+  flex: none;
+  width: 30px;
+  height: 34px;
+  margin-inline: -5px -2px;
+  color: var(--ink-accent);
+  border-radius: 5px;
+}
+.reader-home svg { width: 18px; height: 18px; }
+.reader-identity strong,
+.reader-connection {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-identity strong {
+  color: var(--ink-text-bright);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: .035em;
+}
+
+.reader-connection {
+  margin-top: 2px;
+  color: var(--ink-quote-text);
+  font: 11px/1.35 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+.reader-connection::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 1px 1px;
+  background: var(--ink-accent);
+  border-radius: 50%;
+}
+
+.reader-connection[data-enabled="true"]::before { background: var(--ink-dialogue, #92b49d); }
+.reader-connection span { margin-left: 9px; }
+
+.reader-actions {
+  grid-area: actions;
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 3px;
+}
+
+.reader-nav {
+  grid-area: navigation;
+  display: grid;
+  grid-template-columns: 88px 100px 100px;
+  align-self: stretch;
+  gap: 4px;
+}
+
+.reader-header button:not(.btn) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-text);
+  font: 14px/1.4 var(--font-serif);
+  letter-spacing: .06em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reader-actions button:not(.btn) {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  color: var(--ink-quote-text);
+}
+
+.reader-nav > button {
+  position: relative;
+  min-height: 40px;
+}
+
+.reader-nav > button:is([popovertarget],.reader-type-trigger)::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  height: 16px;
+  border-left: 1px solid var(--ink-border-strong);
+}
+
+.reader-nav > button:has(+ :popover-open) svg:last-child { transform: rotate(180deg); }
+
+.reader-header button:not(.btn):is(:hover, :focus-visible, :has(+ :popover-open)) {
+  color: var(--ink-text-bright);
+  background-color: var(--ink-surface-2);
+}
+
+.reader-header button:focus-visible {
+  outline: 1px solid var(--ink-accent);
+  outline-offset: -2px;
+}
+
+.reader-nav > button[aria-current] {
+  color: var(--ink-text-bright);
+  background-image: linear-gradient(transparent 10%, var(--ink-accent-soft));
+  font-weight: 600;
+}
+
+.reader-nav > button[aria-current] svg,
+.reader-settings-menu svg { color: var(--ink-accent); }
+
+.reader-nav > button[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: var(--ink-accent);
+}
+
+.reader-menu:is(.reader-settings-menu, .reader-skin-menu) {
+  width: min(186px, 100% - 20px);
+  max-height: min(85vh, 100% - 10px);
+  padding: 5px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-border-strong) transparent;
+  overscroll-behavior: contain;
+  border-radius: 9px;
+}
+
+.reader-menu.reader-skin-menu {
+  width: min(212px, 92vw);
+  padding: 6px;
+}
+
+@supports (position-area: bottom) {
+  .reader-menu.reader-skin-menu {
+    position-area: bottom;
+    align-self: start;
+  }
+  .reader-menu.reader-settings-menu {
+    position-area: bottom span-left;
+    justify-self: end;
+    align-self: start;
+  }
+}
+
+.reader-settings-menu button:not(.btn) {
+  width: 100%;
+  justify-content: start;
+  min-height: 39px;
+  gap: 11px;
+  padding-inline: 12px;
+  border-radius: 5px;
+  letter-spacing: .025em;
+}
+
+.reader-settings-menu button[aria-current] {
+  color: var(--ink-text-bright);
+  background: var(--ink-accent-soft);
+}
+
+.reader-settings-menu svg + svg { margin-left: auto; }
+
+.reader-skin-menu .theme-option:not(.btn) {
+  justify-content: start;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 13px 5px 8px;
+  gap: 14px;
+  color: var(--ink-text-bright);
+  border-radius: 5px;
+  font-family: var(--ui-face, var(--font-serif));
+  letter-spacing: .055em;
+}
+.reader-skin-menu .theme-option[aria-pressed="true"] {
+  background: var(--lit, var(--ink-accent-soft));
+  color: var(--shine, var(--ink-text-bright));
+  font-weight: 600;
+}
+.reader-skin-menu .theme-option svg {
+  margin-left: auto;
+  color: var(--ink-accent);
+  stroke-width: 2.2;
+}
+.reader-skin-menu .theme-sample { width: 52px; height: 30px; }
+.reader-header .reader-skin-trigger:disabled { opacity: .55; cursor: default; }
+
+/* On short landscape panels leave the last entry visible even at 130% UI zoom. */
+@media (max-height: 450px) {
+  .reader-skin-menu .theme-option:not(.btn) { min-height: 34px; padding-block: 3px; }
+  .reader-skin-menu .theme-sample { width: 46px; height: 24px; }
+  @container (min-width: 330px) {
+    .reader-settings-menu:popover-open {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      width: 302px;
+    }
+    .reader-settings-menu button:not(.btn) { min-height: 32px; gap: 8px; }
+  }
+}
+
+@container (min-width: 490px) and (max-width: 710px) {
+  .reader-header { grid-template-columns: minmax(0, 1fr) auto auto; padding-inline: 8px; }
+  .reader-nav { grid-template-columns: 70px 84px 84px; }
+}
+
+@container (max-width: 489px) {
+  .reader-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "identity actions" "navigation navigation";
+    padding-inline: 8px;
+  }
+  .reader-identity { padding-block: 6px; }
+  .reader-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink-border);
+  }
+}
+
+@container (max-width: 295px) {
+  .reader-connection span { display: none; }
+  .reader-nav > button:not(.btn) { gap: 4px; }
+  .reader-nav > button > svg:first-child { display: none; }
+}

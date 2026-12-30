@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <filter id="vellum" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="4" seed="31" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .48  0 0 0 0 .22  0 0 0 0 .04  .37 0 0 0 -.125" result="wash"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".48 .73" numOctaves="3" seed="12" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .31  0 0 0 0 .15  0 0 0 0 .03  0 .44 0 0 -.175" result="grain"/>
+    <feBlend in="wash" in2="grain" mode="multiply"/>
+  </filter>
+  <rect width="320" height="320" filter="url(#vellum)" opacity=".5"/>
+  <path d="m18 34 6-1m51 33 3-1m-12 133 5 2m150-121 3-1m-70 37 9 1m130 71-4-2m-13 97 7 1m-144 16 3-1m-106-17 8 1m156-40 4-1" stroke="#8a561b" stroke-width=".65" opacity=".15"/>
+</svg>

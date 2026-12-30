@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<title>星灯港 · 第七座栈桥</title>
+<defs>
+ <linearGradient id="sky" x2=".08" y2="1"><stop stop-color="#040c22"/><stop offset=".39" stop-color="#17345a"/><stop offset=".62" stop-color="#65719a"/><stop offset=".73" stop-color="#f0a476"/><stop offset="1" stop-color="#202e55"/></linearGradient>
+ <linearGradient id="sea" x2=".03" y2="1"><stop stop-color="#7a81a3"/><stop offset=".21" stop-color="#32476c"/><stop offset="1" stop-color="#0c172e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff4bb" stop-opacity=".45"/><stop offset=".45" stop-color="#b6c6ff" stop-opacity=".17"/><stop offset="1" stop-color="#829fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="halo" x2="0" y2="1"><stop stop-color="#ffffee"/><stop offset="1" stop-color="#e5ce9f"/></linearGradient>
+ <pattern id="stars" width="257" height="159" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path stroke="#fffadb" stroke-width="2.4" stroke-linecap="round" d="M45 68h0m60 42h0m-68 32h0M232 30h0M118 14h0M199 139h0M60 8h0"/><path stroke="#b9d8fe" stroke-width="1.4" stroke-linecap="round" d="M18 92h0M214 99h0M131 48h0M123 80h0M158 8h0M34 123h0M171 115h0M152 90h0M127 105h0M77 38h0M90 152h0M8 9h0M175 35h0M196 71h0M39 25h0"/></pattern>
+ <path id="flare" d="M0-21Q1-1 14 0 1 1 0 21-1 1-14 0-1-1 0-21" fill="#fff3bf"/>
+ <pattern id="ripples" width="173" height="46" patternUnits="userSpaceOnUse"><path d="M0 10h39m-9 13h70m-20 6h30m4-23h19m-3 29h28M8 43h18" stroke="#d3e3ff" fill="none"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/><path fill="url(#stars)" opacity=".71" d="M0 0h1600v541H0z"/>
+<g transform="translate(1120 286)">
+ <circle r="360" fill="url(#glow)"/>
+ <g stroke="#ffe6ac" fill="none" opacity=".52"><circle r="216" stroke-dasharray="1 4" stroke-width="8"/><circle r="222"/><circle r="190"/><ellipse rx="408" ry="117" transform="rotate(-24)"/><ellipse rx="347" ry="181" transform="rotate(36)"/><path d="M-303 60 0-244 303-60 0 244Z" opacity=".36"/></g>
+ <circle r="116" fill="url(#halo)"/><path d="M-4-111A116 116 0 0 0-11 113A135 135 0 0 1-4-111" fill="#d3b97c" opacity=".46"/>
+ <use href="#flare" x="-221" y="-17"/><use href="#flare" x="188" y="-117"/><use href="#flare" x="0" y="-244"/><use href="#flare" x="276" y="126"/><use href="#flare" x="-276" y="137"/>
+</g>
+<path d="M0 640V463l136-41 118 72 131-87 165 149 110-48 180 69 58-35 140 68 79-20 55 18 313-145 115 16v161" fill="#364668" opacity=".83"/>
+<path d="M0 639V398l110 23 150 82 160-52 142 129 173-38 83 50 103 5 78 31 207-15 192-64 202-96v191" fill="#233454"/>
+<path d="M0 636h1600v264H0z" fill="url(#sea)"/><path d="M0 636h1600v264H0z" fill="url(#ripples)" opacity=".24"/>
+<path d="M1044 642h144l-78 8 64 5-90 8 130 5-90 9 41 7-105 7 87 7-48 6 85 12-119-1 62-22-98-10 80-6-45-7 47-9-88-6z" fill="#ffe7b0" opacity=".61"/>
+<g fill="#0b182e"><path d="M0 685v-97l138-18 137 32 115-24 149 58 273 9-91 15-286 12-135 19Z"/>
+<path d="M1600 727l-130-41-107-8-97-35 81-9 96-66 157-18Z"/><path d="M1347 646l18-139h30l16 125ZM1350 516v-8h61v8zm7-37 23-34 24 34Z"/><path d="M1358 477h44v33h-44Z"/></g>
+<path fill="#ffdf8e" d="M1364 483h13v20h-13zm18 0h14v20h-14zm-10 67h6v13h-6z"/>
+<circle cx="1381" cy="495" r="126" fill="url(#glow)"/>
+<g fill="#0b1627"><path d="M655 900l439-175h92l191 175Z"/><path d="M755 822V695h22v128zm137-47v-83h17v84zm127-35v-52h12v53zm282 96V695h23v142zm-71-52v-91h16v91zm-40-42v-55h11v58z"/><path d="M0 900V800l211 26 175-45 138 30 101 89zm1600 0V778l-94-16-162 89-13 49z"/></g>
+<g stroke="#a78e72" fill="none" opacity=".45"><path d="M798 849h514m-431-33h392m-333-28h302m-247-22h225m-194-15h181m-154-12h143m-121-8h111"/><path d="M819 900l298-175m68 175-27-175"/></g>
+<path d="M745 691v-27l20-18 21 18v27l-8 5h-27zm544 0v-27l20-18 22 18v27l-6 5h-28z" fill="#101a31"/><path d="M752 667h27v20h-27zm545 0h26v20h-26z" fill="#ffd478"/>
+<circle cx="765" cy="677" r="88" fill="url(#glow)"/><circle cx="1310" cy="677" r="88" fill="url(#glow)"/>
+</svg>

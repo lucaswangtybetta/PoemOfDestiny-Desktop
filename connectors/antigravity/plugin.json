@@ -1,0 +1,7 @@
+{
+  "name": "poem-of-destiny",
+  "displayName": "命定之诗 · POEM OF DESTINY",
+  "version": "1.0.0",
+  "description": "用 /pod 打开命定之诗侧栏，和电脑、手机、Codex 共用本机酒馆。",
+  "logo": "pod.svg"
+}

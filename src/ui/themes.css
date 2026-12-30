@@ -1,0 +1,236 @@
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(94px, 100%), 1fr));
+  gap: 6px;
+  margin-block: 4px;
+}
+
+.theme-picker .btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 2px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.theme-sample {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 40px;
+  height: 23px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-text) 20%, transparent);
+  background:
+    radial-gradient(circle at 69% 36%, var(--disc) 0 9%, transparent 10.5%),
+    var(--sample-sky);
+}
+.theme-sample::before, .theme-sample::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ridge);
+  clip-path: polygon(0 66%, 17% 49%, 26% 57%, 41% 34%, 60% 60%, 80% 46%, 100% 62%, 100% 100%, 0 100%);
+}
+.theme-sample::after {
+  background: var(--slope);
+  clip-path: polygon(0 58%, 14% 63%, 34% 80%, 52% 73%, 76% 61%, 100% 40%, 100% 100%, 0 100%);
+}
+[data-swatch="classic"] .theme-sample {
+  --disc: #ffdfa6;
+  --sample-sky: radial-gradient(circle at 20% 24%, #fff 1%, transparent 2%), radial-gradient(circle at 48% 16%, #fff 1%, transparent 2%), linear-gradient(#142745, #6c8fc2);
+  --ridge: #324f7f;
+  --slope: #101d39;
+}
+[data-swatch="day"] .theme-sample {
+  --disc: #ffca77;
+  --sample-sky: linear-gradient(#c1dcfc, #fffcf2 65%);
+  --ridge: #a2bad9;
+  --slope: #577ba4;
+}
+[data-swatch="agy"] .theme-sample {
+  --disc: #e3e7ed;
+  --sample-sky: linear-gradient(#252c36, #858e9a);
+  --ridge: #414e5e;
+  --slope: #151b25;
+}
+[data-swatch="parchment"] .theme-sample {
+  --disc: #d2a45a;
+  --sample-sky: linear-gradient(#cce4df, #fff7df 68%);
+  --ridge: #85aca4;
+  --slope: #235257;
+}
+[data-swatch="pine"] .theme-sample {
+  --disc: #ffe8aa;
+  --sample-sky: linear-gradient(#133836, #9edbc4 70%);
+  --ridge: #357663;
+  --slope: #0b342f;
+}
+
+.theme-picker .btn[aria-pressed="true"] {
+  background: var(--ink-accent-soft);
+  border-color: var(--ink-accent);
+  color: var(--ink-text-bright);
+  font-weight: 600;
+}
+
+/* Scope the theme to the panel. Card-owned frames keep their own styles. */
+.app-shell:where([data-ui-theme]):not([data-ui-theme="classic"]) {
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  font-family: var(--font-serif);
+  accent-color: var(--ink-accent);
+  --border: var(--ink-border);
+  --muted: var(--ink-text-muted);
+  --ink: var(--ink-text);
+  --accent: var(--ink-accent);
+  --bg-card: var(--ink-surface);
+  --bg-elevated: var(--ink-surface-2);
+}
+
+:where([data-ui-theme]):not([data-ui-theme="classic"]) .main-scroll .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:where([data-ui-theme]):not([data-ui-theme="classic"]) .card-box .row > select:not(.input) {
+  padding: 4px 6px;
+  background: var(--ink-header);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-border-strong);
+  border-radius: 4px;
+  font: 12.5px var(--font-serif);
+}
+
+.app-shell[data-ui-theme="day"] {
+  color-scheme: light;
+  --ink-bg: #f5efdf;
+  --ink-header: #f0e8d7;
+  --ink-surface: #fbf7ed;
+  --ink-surface-2: #ece2ce;
+  --ink-border: #dfd3bb;
+  --ink-border-strong: #c1ae8e;
+  --ink-text: #493e31;
+  --ink-text-bright: #332c24;
+  --ink-text-muted: #71634f;
+  --ink-text-dim: #8b7f6e;
+  --ink-quote-bar: #b7a17b;
+  --ink-toggle-track: #877963;
+  --ink-quote-text: #655843;
+  --ink-toggle-on: #dfcaa6;
+  --ink-toggle-knob: #574328;
+  --ink-toggle-off-border: #927e60;
+  --ink-accent: #805b32;
+  --ink-accent-soft: rgba(144, 99, 44, .11);
+  --ink-warn: #895512;
+  --ink-danger: #9e3931;
+  --ink-dialogue: #326044;
+  --ink-primary-hover: #d6bc91;
+  --ink-danger-text: var(--ink-danger);
+  --ink-danger-hover: #78231a;
+  --ink-player-bg: #ede4d0;
+  --ink-paper-line: rgba(97, 70, 30, .036);
+  --ink-menu-shadow: #694c2526;
+}
+
+[data-ui-theme="day"] .story-paper {
+  background-color: var(--ink-surface);
+}
+
+:is([data-ui-theme="day"], [data-ui-theme="parchment"]) :is(.mem-badge.compressed, .companion-pill.ok) {
+  color: var(--ink-dialogue);
+}
+
+:is([data-ui-theme="day"], [data-ui-theme="parchment"]) :is(.mem-badge.missing, .companion-pill.warn, .character-library-star[aria-pressed="true"]) {
+  color: var(--ink-warn);
+}
+
+.app-shell[data-ui-theme="agy"] {
+  color-scheme: dark;
+  --font-serif: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --ink-bg: #141617;
+  --ink-header: #141617;
+  --ink-surface: #1b1d1e;
+  --ink-surface-2: #252728;
+  --ink-border: #2d2f30;
+  --ink-border-strong: #444443;
+  --ink-text: #bfb7a7;
+  --ink-text-bright: #cac1b0;
+  --ink-text-muted: #969084;
+  --ink-text-dim: #78746b;
+  --ink-quote-bar: #565249;
+  --ink-quote-text: #a59e91;
+  --ink-toggle-on: #393c3e;
+  --ink-toggle-knob: #d4d4d2;
+  --ink-toggle-off-border: #79746b;
+  --ink-accent: #afb1b2;
+  --ink-accent-soft: rgba(168, 172, 175, .12);
+  --ink-dialogue: #ded4bf;
+  --ink-primary-hover: #45484a;
+  --ink-player-bg: #212324;
+  --ink-warn: #e2a464;
+  --agy-focus: #767a7d;
+  letter-spacing: normal;
+}
+
+[data-ui-theme="agy"] :is(.mvu-strip, .story-paper) {
+  border-color: transparent;
+  border-bottom-color: var(--ink-border);
+  background: var(--ink-bg);
+}
+
+[data-ui-theme="agy"] .story-prose {
+  letter-spacing: normal;
+}
+
+[data-ui-theme="agy"] :is(.card-box, .btn, .input, .textarea, .user-bubble,
+  .character-library-card, .section-header, .st-prompt-row, .reader-menu) {
+  border-radius: 7px;
+}
+
+[data-ui-theme="agy"] .badge {
+  background: #212324;
+  color: var(--ink-quote-text);
+  border: 0;
+  border-radius: 10px;
+  padding: 2px 7px;
+}
+
+[data-ui-theme="agy"] .user-bubble {
+  border: 1px solid transparent;
+}
+
+[data-ui-theme="agy"] .desktop-composer .composer-row {
+  padding: 5px 6px 5px 15px;
+  border: 1px solid var(--ink-border);
+  border-radius: 24px;
+}
+
+[data-ui-theme="agy"] :is(.desktop-composer .composer-row:focus-within, .input:focus, .textarea:focus) {
+  border-color: var(--ink-border-strong);
+  outline: 1px solid var(--agy-focus);
+  outline-offset: 2px;
+}
+
+[data-ui-theme="agy"] :focus-visible {
+  outline-color: var(--agy-focus);
+}
+
+[data-ui-theme="agy"] .desktop-composer .composer-send {
+  border-radius: 18px;
+  background: var(--ink-surface-2);
+  color: var(--ink-text-bright);
+  border-color: var(--ink-border);
+}
+
+[data-ui-theme="agy"] .desktop-composer .composer-input:not(:placeholder-shown) ~ .composer-send:enabled {
+  background: var(--ink-toggle-on);
+  border-color: var(--agy-focus);
+}
+
+[data-ui-theme="agy"] :is(.reader-menu-trigger, .composer-replay) svg {
+  color: var(--ink-text);
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-label="命定之诗 · 星港罗盘">
+<defs><linearGradient id="brass" x2=".25" y2="1"><stop stop-color="#fff2c6"/><stop offset="1" stop-color="#d59848"/></linearGradient><linearGradient id="star" x2=".8" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#92caff"/></linearGradient></defs>
+<circle cx="128" cy="128" r="98" fill="none" stroke="url(#brass)" stroke-width="8" stroke-dasharray="112 42" transform="rotate(11 128 128)"/>
+<path d="M128 3l12 83 78-42-46 75 81 9-82 11 42 75-73-42-12 81-11-80-77 41 44-76-81-10 80-11-41-73 74 42z" fill="url(#brass)"/>
+<path d="M128 42l17 67 66 19-66 18-17 69-17-69-66-18 66-19z" fill="#112342"/>
+<path d="M128 68q4 55 60 60-56 5-60 60-5-55-60-60 55-5 60-60" fill="url(#star)"/>
+</svg>

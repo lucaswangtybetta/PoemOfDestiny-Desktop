@@ -1,0 +1,22 @@
+.api-settings .pod-trace-open { width:100%; margin:4px 0 12px; font:inherit; color:var(--ink-accent); }
+.pod-trace[open] {
+  display:flex; flex-direction:column; gap:12px; margin:auto; width:min(92vw,1040px); height:88dvh;
+  color:var(--ink-text); background:var(--ink-surface); border:1px solid var(--ink-border-strong);
+  border-radius:14px; padding:clamp(12px,2vw,24px); font:14px/1.6 var(--ui-face);
+}
+.pod-trace::backdrop { background:#040914bb; }
+.pod-trace header,.pod-trace nav,.pod-trace form { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pod-trace header strong { color:var(--ink-accent); font-size:18px; }
+.pod-trace header span,.pod-trace small,.pod-trace .trace-detail { color:var(--ink-text-muted); }
+.pod-trace header button { margin-inline-start:auto; }
+.pod-trace form { flex:1 1 260px; min-width:0; }
+.pod-trace :is(input,button) { padding:7px 10px; color:inherit; background:var(--ink-surface-2);
+  border:1px solid var(--ink-border); border-radius:7px; font:inherit; }
+.pod-trace input { min-width:0; flex:1; }
+.pod-trace button,.pod-trace summary { cursor:pointer; }
+.pod-trace button[aria-pressed=true] { color:var(--ink-accent); border-color:currentColor; }
+.pod-trace button:disabled { opacity:.5; cursor:default; }
+.pod-trace pre { flex:1; min-height:0; overflow:auto; overflow-wrap:anywhere; white-space:pre-wrap;
+  margin:0; padding:14px; user-select:text; border:1px solid var(--ink-border);
+  border-radius:8px; background:var(--ink-surface-2); font:14px/1.75 Consolas,monospace; }
+.pod-trace mark { background:#f6dc97; color:#16273e; }

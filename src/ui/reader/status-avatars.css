@@ -1,0 +1,71 @@
+/* Applied inside the status frame. Only the avatar sheet floats above the
+   visible area. The underlying status tab keeps its own scroll position. */
+html:has([data-reader-avatar]), body:has([data-reader-avatar]) { overflow:hidden!important }
+body [data-reader-avatar],
+body [class*="ConfirmModal-module__overlay--"]:has(>[class*="AvatarActionModal-module__modal--"]) {
+  position:fixed!important; inset:0!important; z-index:2147483000!important;
+  box-sizing:border-box; padding:12px; display:grid!important; grid-template:minmax(0,1fr)/minmax(0,1fr);
+  place-items:center; background:#040914b3!important; backdrop-filter:blur(5px);
+}
+body [data-reader-avatar] > [class*="AvatarActionModal-module__modal--"] {
+  box-sizing:border-box; display:flex; flex-direction:column; width:min(538px,100%)!important;
+  max-width:none!important; max-height:calc(100dvh - 26px)!important; overflow:hidden;
+  padding:16px 12px 18px 20px; color:var(--theme-text-primary,#eef2fd);
+  background:var(--theme-card-bg,#132239); border:1px solid color-mix(in srgb,var(--gold,#edc484) 56%,#405575);
+  border-radius:13px; box-shadow:0 22px 75px #020712b0, inset 0 1px 0 #fff2;
+}
+[data-reader-avatar] [class*="ConfirmModal-module__content--"] {
+  overflow-y:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; padding-right:8px;
+}
+[data-reader-avatar] .atlasAvatarTitle {
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  font-size:16px; letter-spacing:1px; color:var(--gold,#ffda98); overflow-wrap:anywhere; padding-right:6px;
+}
+[data-reader-avatar] .atlasAvatarClose { flex:none; display:grid; place-items:center; padding:0 }
+[data-reader-avatar] .atlasAvatarClose i { display:none }
+[data-reader-avatar] .atlasAvatarClose::after { content:'×'; font:21px/1 system-ui }
+[data-reader-avatar] [class*="AvatarActionModal-module__panel--"]:has(.reader-portrait)
+  [class*="AvatarActionModal-module__subtitle--"] { display:none }
+.reader-portrait {
+  --rp-gold:var(--gold,#ffd89e); --rp-ink:var(--theme-text-primary,#e2eafc);
+  --rp-edge:color-mix(in srgb, var(--rp-ink) 22%,transparent);
+  font:500 12px/1.5 system-ui,sans-serif; color:var(--rp-ink); max-width:100%; box-sizing:border-box;
+}
+.reader-portrait .rp-line,.reader-portrait .rp-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.reader-portrait .rp-badge { display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
+.reader-portrait .rp-badge:before { content:''; width:6px; height:6px; transform:rotate(45deg); border:1px solid currentColor; opacity:.7 }
+.reader-portrait .rp-badge[data-ready=true] { color:var(--rp-gold) }
+.reader-portrait .rp-badge[data-ready=true]:before { background:currentColor; opacity:1; box-shadow:0 0 7px #f5cc8340 }
+.reader-portrait .rp-line small { margin-inline-start:auto }
+.reader-portrait small { color:var(--theme-text-secondary,#bbcae3); font:inherit; font-size:11px }
+.reader-portrait .rp-error { color:var(--theme-resource-hp,#ff9eac); overflow-wrap:anywhere; margin-top:4px }
+body .reader-portrait button {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; width:auto;
+  min-height:26px; padding:3px 9px; cursor:pointer; color:inherit; font:inherit; border-radius:6px;
+  border:1px solid var(--rp-edge); background:color-mix(in srgb, var(--rp-ink) 5%, transparent);
+}
+.reader-portrait button svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; flex:none }
+body .reader-portrait button:disabled { opacity:.55; cursor:default }
+body .reader-portrait button.rp-next {
+  color:var(--rp-gold); border-color:color-mix(in srgb,var(--rp-gold) 48%,transparent);
+  background:color-mix(in srgb,var(--rp-gold) 11%,transparent);
+}
+body .reader-portrait button:enabled:is(:hover,:focus-visible) {
+  border-color:var(--rp-gold); box-shadow:0 0 0 1px #ffcb7833; filter:brightness(1.14);
+}
+.reader-portrait-row { font-size:11px; padding:1px 2px }
+.reader-portrait-modal {
+  display:grid; gap:12px; border:1px solid var(--rp-edge); border-radius:9px; padding:12px 14px;
+  background:linear-gradient(114deg,#efbd6b0e,transparent 75%), color-mix(in srgb,var(--rp-ink) 4%,transparent);
+}
+.reader-portrait-modal .rp-actions { flex-wrap:nowrap }
+body .reader-portrait-modal .rp-actions button { flex:1; min-height:36px; font-size:13px; font-weight:600 }
+body .reader-portrait .rp-primary {
+  background:linear-gradient(105deg,#ffebbd,#ebbd7d); color:#302216; border-color:#fbda9e;
+}
+@media (max-width:480px) {
+  body [data-reader-avatar] > [class*="AvatarActionModal-module__modal--"] { padding:12px 5px 12px 12px }
+  .reader-portrait-modal { padding:10px }
+  body .reader-portrait-modal .rp-actions button { padding-inline:4px; font-size:12px }
+  .reader-portrait .rp-line small { display:none }
+}

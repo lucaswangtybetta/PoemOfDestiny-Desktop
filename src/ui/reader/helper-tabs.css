@@ -1,0 +1,38 @@
+/* Inserted into the preset helper's shadow root only. The helper uses a
+   fixed seven-column navigation bar even inside narrow Codex panes. */
+/* State updates use the primary API. Hide the entire standalone section,
+   including its heading, MVU advice and worldbook controls. Keep any other
+   fields sharing a custom placement visible. */
+.destined-root .content-daily .placement-section:has(.variable-slot):not(:has(.placed-prompt)),
+.destined-root .content-daily .variable-slot,
+.destined-root .content-daily .variable-card {
+  display: none !important;
+}
+/* The remaining summary row has one switch. Use the full width for its description. */
+.destined-root .content-daily .placement-list > .placed-prompt:only-child:has([aria-label*="回复摘要"]) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 570px) {
+  .destined-root .panel-layout {
+    grid-template-rows: max-content minmax(0, 1fr) !important;
+  }
+  .destined-root .panel-layout > nav.tabs,
+  .destined-root .sa-panel .sa-tabs {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-content: start;
+    height: auto !important;
+    max-height: 25vh;
+    overflow: auto !important;
+    gap: 3px;
+  }
+  .destined-root .panel-layout > nav.tabs > button,
+  .destined-root .sa-panel .sa-tabs > button {
+    flex: 1 0 66px !important;
+    min-width: 0 !important;
+    min-height: 32px !important;
+    height: auto !important;
+    padding: 5px 3px !important;
+    white-space: normal !important;
+  }
+}

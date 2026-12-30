@@ -1,0 +1,20 @@
+{
+  "name": "pod-desktop-local",
+  "interface": {
+    "displayName": "命定之诗 · 本机"
+  },
+  "plugins": [
+    {
+      "name": "poem-of-destiny",
+      "source": {
+        "source": "local",
+        "path": "./plugins/poem-of-destiny"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

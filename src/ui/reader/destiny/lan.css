@@ -1,0 +1,126 @@
+/* Modified for PoemOfDestiny-Desktop. See NOTICE.md for licensing. */
+.destiny-page .lan-panel {
+  width: min(100%, 814px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(245px, 42%) minmax(0, 1fr);
+  align-items: stretch;
+  background: color-mix(in srgb, var(--ink-surface) 92%, transparent);
+  border: 1px solid var(--ink-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 42px #02071815;
+}
+.lan-visual {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 48%, #4167ab59, transparent 63%),
+    linear-gradient(#0b19358a, #08132bcc), var(--sky) 55% center / cover;
+  border-right: 1px solid var(--ink-border);
+  padding: 26px 15px;
+  color: var(--gate-gold);
+}
+.lan-emblem {
+  width: min(100%, 230px);
+  filter: drop-shadow(0 0 8px #bee6ff62);
+}
+.lan-waves { color: #e0efff; }
+.lan-visual img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+  outline: 1px solid var(--gate-gold);
+  outline-offset: 6px;
+  box-shadow: 0 7px 32px #020b1c6b;
+}
+.lan-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(22px, 4.5cqw, 44px);
+  font: 14px/1.85 var(--ui-face);
+  color: var(--ink-text);
+}
+.lan-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: .11em;
+  color: var(--ink-text-muted);
+}
+.lan-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.lan-status[data-on="true"] { color: var(--glow); }
+.lan-status[data-on="true"]::before { background: currentColor; box-shadow: 0 0 10px currentColor; }
+.lan-info h2 {
+  color: var(--ink-text-bright);
+  font: 600 clamp(22px, 3.6cqw, 28px)/1.5 var(--gate-ink);
+  margin: 9px 0;
+  letter-spacing: .1em;
+}
+.lan-info p { margin: 0; text-wrap: pretty; }
+.lan-info [role="alert"] { color: var(--ink-danger); margin: 8px 0 0; }
+.lan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 23px 0 16px; }
+.lan-actions .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  column-gap: 8px;
+}
+.lan-actions .btn.btn-primary { min-width: 166px; }
+.lan-info small { font: 12px/1.75 var(--ui-face); color: var(--ink-text-muted); }
+.reader-welcome.lan-login section { max-width: 25em; text-shadow: 0 2px 6px #01051e; }
+.reader-welcome.lan-login h1 { margin: 18px 0; font-size: clamp(24px, 7vw, 46px); }
+.reader-welcome.lan-login p { font-size: 16px; line-height: 2; }
+@container settings (max-width: 628px) {
+  .destiny-page .lan-panel { grid-template-columns: minmax(0, 1fr); }
+  .lan-visual { border-right: 0; border-bottom: 1px solid var(--ink-border); }
+  .lan-emblem { width: 144px; }
+  .lan-info { padding: 18px 22px 22px; }
+  .lan-actions { margin: 16px 0 13px; }
+}
+@container settings (max-width: 376px) {
+  .lan-info { padding: 16px; }
+  .lan-actions { width: 100%; }
+  .lan-actions .btn { flex: 1; white-space: nowrap; }
+}
+
+.lan-manual {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--ink-border);
+  border-radius: 10px;
+  background: var(--ink-surface-2);
+  line-height: 1.5;
+}
+.lan-manual span { font-size: 12px; color: var(--ink-text-muted); }
+.lan-manual code { display: block; overflow-wrap: anywhere; font: 500 15px/1.6 ui-monospace, monospace; }
+.lan-manual :is(code,output) { user-select: all; -webkit-user-select: all; }
+.lan-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 4px;
+  margin-top: 8px;
+  border-top: 1px solid var(--ink-border);
+}
+.lan-code-row output {
+  display: block;
+  color: var(--ink-accent);
+  letter-spacing: .05em;
+  font: 650 clamp(19px, 5cqw, 26px)/1.45 ui-monospace, monospace;
+}
+.lan-code-row button { min-height: 36px; }

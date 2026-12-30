@@ -1,0 +1,272 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, it, expect, afterEach } from 'vitest';
+import { StoryLogStore } from '../src/core/story-log.js';
+import { splitIntoInjectChunks } from '../src/core/prompt-assembler.js';
+
+const tmpDirs: string[] = [];
+
+function makeTmpDir(): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tavern-v04-'));
+  tmpDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tmpDirs.length > 0) {
+    const dir = tmpDirs.pop()!;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('StoryLogStore (JSONL story log & rollback)', () => {
+  it('appends, edits, rolls back turns, and formats fork resume block', () => {
+    const dir = makeTmpDir();
+    const store = new StoryLogStore(dir);
+
+    const t1 = store.appendTurn('card-1', {
+      userMessage: 'Knock on the study door.',
+      narrative: 'Shizi opens the door with a warm smile.',
+      statsSnapshot: { location: 'Study', mood: 'Warm', affection: 10 },
+    });
+    const t2 = store.appendTurn('card-1', {
+      userMessage: 'Ask for tea.',
+      narrative: 'She pours black tea.',
+    });
+    store.appendTurn('card-1', {
+      userMessage: 'Spill the cup.',
+      narrative: 'Tea splashes everywhere.',
+    });
+
+    expect(store.readTurns('card-1')).toHaveLength(3);
+
+    // Edit turn 2
+    store.editTurn('card-1', t2.turnId, 'She pours fragrant Darjeeling tea.');
+    expect(store.readTurns('card-1')[1].narrative).toBe('She pours fragrant Darjeeling tea.');
+
+    // Roll back inclusively to turn 2 (drop turn 3)
+    const afterRollback = store.rollbackToTurn('card-1', t2.turnId, true);
+    expect(afterRollback).toHaveLength(2);
+
+    const resume = store.formatForForkResume(afterRollback, 'Shizi', 'Master');
+    expect(resume).toContain('Turn 1');
+    expect(resume).toContain('Darjeeling tea');
+    expect(resume).not.toContain('splashes');
+
+    // Roll back exclusively on turn 1 (delete everything from turn 1 onward)
+    expect(store.rollbackToTurn('card-1', t1.turnId, false)).toHaveLength(0);
+  });
+
+  it('edits and clears a turn user message without touching the narrative', () => {
+    const dir = makeTmpDir();
+    const store = new StoryLogStore(dir);
+    const turn = store.appendTurn('card-user-message', {
+      userMessage: 'Original ask.',
+      narrative: 'Original reply.',
+    });
+
+    store.editTurnUserMessage('card-user-message', turn.turnId, 'Rewritten ask.');
+    const edited = store.readTurns('card-user-message')[0];
+    expect(edited.userMessage).toBe('Rewritten ask.');
+    expect(edited.narrative).toBe('Original reply.');
+
+    store.editTurnUserMessage('card-user-message', turn.turnId, '   ');
+    const cleared = store.readTurns('card-user-message')[0];
+    expect(cleared.userMessage).toBeUndefined();
+    expect(cleared.narrative).toBe('Original reply.');
+
+    // Unknown turn ids are a no-op rather than an exception.
+    expect(store.editTurnUserMessage('card-user-message', 'missing', 'x')).toHaveLength(1);
+  });
+
+  it('keeps script-appended floors indexed and stat-snapshot aware', () => {
+    const dir = makeTmpDir();
+    const store = new StoryLogStore(dir);
+    const first = store.appendTurn('card-append', { narrative: 'First.' });
+    const second = store.appendTurn('card-append', { narrative: 'Second.', statData: { hp: 5 } });
+    const turns = store.readTurns('card-append');
+    expect(turns.map((t) => t.index)).toEqual([1, 2]);
+    expect(turns.map((t) => t.turnId)).toEqual([first.turnId, second.turnId]);
+    expect(turns[1].statData).toEqual({ hp: 5 });
+  });
+
+  it('supports non-destructive multi-playthrough chat slots per card', () => {
+    const dir = makeTmpDir();
+    const store = new StoryLogStore(dir);
+
+    store.appendTurn('card-x', { narrative: '第一周目第一楼' });
+    const slot2 = store.createSlot('card-x');
+    store.appendTurn(slot2.storyKey, { narrative: '第二周目全新开局' });
+
+    const slots = store.listSlots('card-x', slot2.slotId);
+    expect(slots).toHaveLength(2);
+    expect(slots[0].slotId).toBe('default');
+    expect(slots[0].turnCount).toBe(1);
+    expect(slots[1].slotId).toBe(slot2.slotId);
+    expect(slots[1].turnCount).toBe(1);
+
+    // Original playthrough remains completely intact
+    expect(store.readTurns('card-x')[0].narrative).toBe('第一周目第一楼');
+    expect(store.readTurns(slot2.storyKey)[0].narrative).toBe('第二周目全新开局');
+
+    store.deleteSlot(slot2.storyKey);
+    expect(store.listSlots('card-x', 'default')).toHaveLength(1);
+  });
+
+  it('retains more than 30 turns when within 150k context budget and trims oldest turns when budget is exceeded', () => {
+    const dir = makeTmpDir();
+    const store = new StoryLogStore(dir);
+    for (let i = 1; i <= 45; i++) {
+      store.appendTurn('card-long', {
+        userMessage: `第${i}轮用户输入`,
+        narrative: `第${i}轮剧情正文内容。`.repeat(10),
+      });
+    }
+    const allTurns = store.readTurns('card-long');
+    const fullResume = store.formatForForkResume(allTurns, 'Char', 'User', {
+      maxContextTokens: 150_000,
+    });
+    expect(fullResume).toContain('Last 45 Turns');
+    expect(fullResume).toContain('Turn 1 (Char)');
+    expect(fullResume).toContain('Turn 45 (Char)');
+
+    // Tight budget keeps only the newest turns
+    const tightResume = store.formatForForkResume(allTurns, 'Char', 'User', {
+      maxContextTokens: 600,
+    });
+    expect(tightResume).toContain('Turn 45 (Char)');
+    expect(tightResume).not.toContain('Turn 1 (Char)');
+  });
+});
+
+describe('Built-in story-writer & story-director Custom Agent manifests', () => {
+  it('registers pod in both hosts, keeping the launcher separate from the old plugin', () => {
+    for (const [folder, tool] of [['skills', 'story_open_reader'], ['plugin/skills', 'story_open_panel']]) {
+      const root = path.resolve(process.cwd(), folder);
+      const launcher = fs.readFileSync(path.join(root, 'pod', 'SKILL.md'), 'utf8');
+      expect(launcher).toMatch(/^name: pod$/m);
+      expect(launcher).toContain('/pod');
+      expect(launcher).toContain(tool);
+      expect(launcher).not.toMatch(/[/$]rp\b/);
+      expect(fs.existsSync(path.join(root, 'rp', 'SKILL.md'))).toBe(false);
+    }
+  });
+
+  const agentsDir = path.resolve(process.cwd(), 'plugin', 'agents');
+  const readAgent = (file: string) => fs.readFileSync(path.join(agentsDir, file), 'utf8');
+  const readFrontmatter = (file: string): string => {
+    const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readAgent(file));
+    expect(match, `${file} starts with YAML frontmatter`).not.toBeNull();
+    return match![1];
+  };
+  /** The `tools:` list, in order, up to the first line that is not a list item. */
+  const readTools = (file: string): string[] => {
+    const lines = readFrontmatter(file).split(/\r?\n/);
+    const start = lines.findIndex((line) => /^tools:\s*$/.test(line));
+    if (start < 0) return [];
+    const tools: string[] = [];
+    for (const line of lines.slice(start + 1)) {
+      const item = /^\s*-\s*(\S+)\s*$/.exec(line);
+      if (!item) break;
+      tools.push(item[1]);
+    }
+    return tools;
+  };
+
+  it('exists with valid frontmatter and story_commit_turn guidance', () => {
+    const agentPath = path.join(agentsDir, 'story-writer.md');
+    expect(fs.existsSync(agentPath)).toBe(true);
+    const md = readAgent('story-writer.md');
+    expect(md).toContain('name: story-writer');
+    expect(md).toContain('story_commit_turn');
+    // MCP tools reach the subagent through the host's MCP inheritance, not through the allowlist:
+    // listing `call_mcp_tool` in `tools:` fails with `unknown component: tool "call_mcp_tool" not found in registry`.
+    expect(readTools('story-writer.md')).toEqual(['send_message']);
+    expect(readTools('story-writer.md')).not.toContain('call_mcp_tool');
+
+    const directorPath = path.join(agentsDir, 'story-director.md');
+    expect(fs.existsSync(directorPath)).toBe(true);
+    const directorMd = readAgent('story-director.md');
+    expect(directorMd).toContain('name: story-director');
+    expect(directorMd).toContain('invoke_subagent');
+    expect(directorMd).toContain('manage_subagents');
+  });
+
+  it('pins the same explicit tool set and policy flags on every bundled agent', () => {
+    // Every tool name must be one the host actually exposes: a misspelled name in `tools:` can hang the subagent.
+    const subagents = [
+      'story-writer.md',
+      'story-writer-enhanced.md',
+      'story-analyzer.md',
+      'story-analyzer-enhanced.md',
+      'story-plot-planner.md',
+      'story-plot-planner-enhanced.md',
+    ];
+    for (const file of subagents) {
+      const frontmatter = readFrontmatter(file);
+      expect(frontmatter, file).toContain(`name: ${file.replace(/\.md$/, '')}`);
+      expect(readTools(file).slice().sort(), file).toEqual(['send_message']);
+      // `call_mcp_tool` is not a registry component; listing it breaks the host's agent loading.
+      expect(readTools(file), file).not.toContain('call_mcp_tool');
+      expect(frontmatter, file).toMatch(/^excludeDefaultComponents:\s*false$/m);
+      expect(frontmatter, file).toMatch(/^mainAgent:\s*false$/m);
+      expect(frontmatter, file).toMatch(/^subagent:\s*true$/m);
+      expect(frontmatter, file).toMatch(/^model:\s*inherit$/m);
+      expect(frontmatter, file).toMatch(/^commandExecutionPolicy:\s*off$/m);
+      // No subagent may dispatch further subagents.
+      expect(readTools(file), file).not.toContain('invoke_subagent');
+    }
+
+    const director = readFrontmatter('story-director.md');
+    expect(readTools('story-director.md').slice().sort()).toEqual([
+      'call_mcp_tool', 'invoke_subagent', 'manage_subagents', 'send_message',
+    ]);
+    expect(director).toMatch(/^excludeDefaultComponents:\s*false$/m);
+    expect(director).toMatch(/^mainAgent:\s*true$/m);
+    expect(director).toMatch(/^subagent:\s*false$/m);
+    expect(director).toMatch(/^model:\s*inherit$/m);
+    expect(director).toMatch(/^commandExecutionPolicy:\s*off$/m);
+  });
+
+  it('describes the lease flow in the director, writer and planner manifests', () => {
+    for (const file of ['story-writer.md', 'story-writer-enhanced.md']) {
+      const md = readAgent(file);
+      expect(md, file).toContain('lease wake-up');
+      expect(md, file).toContain('pullTurnContext');
+    }
+    for (const file of ['story-plot-planner.md', 'story-plot-planner-enhanced.md']) {
+      const md = readAgent(file);
+      expect(md, file).toContain('lease wake-up');
+      expect(md, file).toContain('pullAnalyzerJob');
+    }
+    const director = readAgent('story-director.md');
+    expect(director).toContain('Story Director · Turn Router · Reuse');
+    expect(director).toContain('Story Director · Turn Router · Replace');
+    expect(director).toContain('send_message');
+    // Progress notes in the main window: playful copy, no internal ids or type names leaked.
+    expect(director).toContain('Progress notes');
+    expect(director).toContain('喵～');
+    expect(director).toContain('jobId');
+    // Emitted once right alongside the tool call; post-tool turn stays silent.
+    expect(director).toContain('ONLY once right alongside the `invoke_subagent` / `send_message` tool call');
+    expect(director).toContain('end the turn silently with no visible text');
+    const podSkill = fs.readFileSync(path.resolve(process.cwd(), 'plugin', 'skills', 'pod', 'SKILL.md'), 'utf8');
+    expect(podSkill).toContain('ONLY once right alongside the `invoke_subagent` / `send_message` call');
+    expect(podSkill).toContain('end the post-tool turn silently with no visible text');
+  });
+
+  it('splits oversized system messages into UTF-8 byte-bounded injectSteps chunks without data loss', () => {
+    const sectionA = '这是一段中文测试设定。\n'.repeat(400); // ~13.2 KB
+    const sectionB = '这是第二段开场白与历史正文。\n'.repeat(400); // ~16.8 KB
+    const sectionC = '[TavernInAGY Delivery] End marker preserved.';
+    const combined = `${sectionA}\n\n---\n\n${sectionB}\n\n---\n\n${sectionC}`;
+
+    const chunks = splitIntoInjectChunks(combined, 12000);
+    expect(chunks.length).toBeGreaterThanOrEqual(3);
+    for (const chunk of chunks) {
+      expect(Buffer.byteLength(chunk, 'utf8')).toBeLessThanOrEqual(12000);
+    }
+    expect(chunks[chunks.length - 1]).toContain('[TavernInAGY Delivery] End marker preserved.');
+  });
+});

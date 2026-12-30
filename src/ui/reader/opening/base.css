@@ -1,0 +1,180 @@
+/* Opening applications inherit the active reader palette, including changes
+   while a form is in progress. No global CSS escapes this document. */
+:root[data-tavern-opening] {
+  color-scheme: dark;
+  --op-ground: var(--ink-header);
+  --op-panel: var(--ink-surface);
+  --op-raised: var(--ink-surface-2);
+  --op-inset: color-mix(in srgb, var(--ink-bg) 68%, var(--ink-header));
+  --op-stroke: var(--ink-border);
+  --op-outline: var(--ink-border-strong);
+  --op-heading: var(--ink-text-bright);
+  --op-text: var(--ink-text);
+  --op-soft: var(--ink-text-muted);
+  --op-gold: var(--ink-accent);
+  --op-blue: var(--glow);
+  --op-good: #87dbbd;
+  --op-bad: var(--ink-danger);
+  --op-warn: var(--ink-warn);
+  --op-selected: color-mix(in srgb, var(--op-blue) 12%, var(--op-panel));
+  --op-tint: color-mix(in srgb, var(--op-gold) 9%, transparent);
+  --op-line: linear-gradient(90deg, transparent, color-mix(in srgb, var(--op-gold) 74%, transparent), transparent);
+  --op-gutter: clamp(14px, 4vw, 50px);
+  --op-gap: clamp(12px, 1.5vw, 20px);
+  --op-serif: var(--gate-ink), serif;
+  --op-font: var(--ui-face), sans-serif;
+  --op-elevation: 0 9px 24px -15px var(--ink-menu-shadow),inset 0 1px 0 #ffffff06;
+  --op-picture:
+    linear-gradient(0deg,#091326c7,transparent 55%,#14224538),
+    linear-gradient(90deg,#0b142a 1%,#0e1c39 21%,#132548e6 36%,#20386532 66%,#29497924),
+    var(--gate-art) right 34% / 81% auto no-repeat, #101d37;
+  --primary-bg: var(--op-ground);
+  --bg-color: var(--op-ground);
+  --card-bg: var(--op-panel);
+  --container-bg-color: var(--op-panel);
+  --input-bg: var(--op-inset);
+  --item-bg-color: var(--op-panel);
+  --item-bg-hover-color: var(--op-raised);
+  --item-bg-selected-color: var(--op-selected);
+  --pre-bg-color: var(--op-inset);
+  --border-color: var(--op-stroke);
+  --border-color-strong: var(--op-outline);
+  --border-strong-color: var(--op-outline);
+  --border-color-light: var(--op-stroke);
+  --text-color: var(--op-text);
+  --text-light: var(--op-soft);
+  --title-color: var(--op-heading);
+  --accent-color: var(--op-gold);
+  --link-color: var(--op-blue);
+  --error-color: var(--op-bad);
+  --success-color: var(--op-good);
+  --button-bg: var(--op-raised);
+  --button-hover: var(--lit);
+  --points-color: var(--op-gold);
+  --font-title: var(--op-serif);
+  --title-font: var(--op-serif);
+  --body-font: var(--op-font);
+  --font-body: var(--op-font);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: none;
+  --shadow-md: var(--op-elevation);
+  --shadow-lg: 0 22px 80px #03081980;
+  --spacing-xl: clamp(14px, 2.1vw, 24px);
+  --spacing-lg: clamp(10px, 1.5vw, 16px);
+  --spacing-md: clamp(9px, 1.3vw, 14px);
+  font-size: 15px;
+  accent-color: var(--op-blue);
+}
+:root[data-tavern-palette="agy"] {
+  --op-picture: radial-gradient(ellipse 55% 100% at 75% 0, var(--op-raised), transparent), var(--op-ground);
+}
+:root[data-tavern-palette="day"] {
+  color-scheme: light;
+  --op-good: #116353;
+  --op-inset: #f6f9fe;
+  --op-ground: #eff4fc;
+  --op-panel: #fff;
+  --op-elevation: 0 8px 25px -18px #2637574d;
+}
+:root[data-tavern-palette="parchment"] {
+  color-scheme: light;
+  --op-good: #326037;
+  --op-inset: #f4f9f5;
+  --op-picture: linear-gradient(90deg, #15373d, #19464bde 34%, #163d4340 84%), var(--sky) center 49% / cover;
+}
+:root[data-tavern-palette="pine"] {
+  --op-picture: linear-gradient(90deg, #081e1d, #11322d8a 56%, transparent), var(--sky) center 34% / cover;
+}
+:root[data-tavern-opening],
+:root[data-tavern-opening] body {
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  background: var(--op-ground);
+  color: var(--op-text);
+  font: 400 15px/1.65 var(--op-font);
+  overflow-wrap: anywhere;
+}
+:root[data-tavern-opening] * {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--op-outline) transparent;
+}
+:root[data-tavern-opening] #app {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+:root[data-tavern-opening] :where(button,input,select,textarea) { font-family: var(--op-font); }
+:root[data-tavern-opening] :where(button,[role=button],summary) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-tavern-opening] :focus-visible { outline: 2px solid var(--op-blue); outline-offset: 2px; }
+:root[data-tavern-opening] ::selection { color: var(--op-heading); background: var(--lit); }
+:root[data-tavern-opening] :is(.modal-overlay,.confirm-overlay,.conflict-overlay) {
+  background: rgb(3 9 23 / 67%);
+  backdrop-filter: blur(5px);
+  padding-inline: clamp(8px, 2vw, 20px);
+}
+:root[data-tavern-opening] :is(.modal-overlay > .modal-content,.modal-container,.confirm-container,.confirm-dialog,.conflict-container) {
+  color: var(--op-text);
+  background: linear-gradient(130deg,var(--op-raised),var(--op-panel) 240px);
+  border: 1px solid var(--op-outline);
+  border-radius: 12px;
+  box-shadow: 0 25px 82px #0005, inset 0 1px 0 #ffffff0d;
+  width: 100%;
+}
+:root[data-tavern-opening] :is(.modal-title,.confirm-title) {
+  color: var(--shine);
+  font: 600 clamp(17px, 3.7vw, 20px)/1.45 var(--op-serif);
+  letter-spacing: .055em;
+}
+:root[data-tavern-opening] :is(.modal-btn,.agree-button,.nav-button,.recheck-button,.skip-button,.footer-button,.action-button,.toggle-btn,.confirm-button) {
+  min-height: 37px;
+  padding: 7px 16px;
+  border: 1px solid var(--op-outline);
+  border-radius: 6px;
+  background: var(--op-raised);
+  color: var(--op-heading);
+  font: 500 14px/1.5 var(--op-font);
+  box-shadow: none;
+  transition: background-color .16s,border-color .16s,box-shadow .16s;
+}
+:root[data-tavern-opening] :is(.modal-btn-confirm,.agree-button,.next-button,.nav-button:last-child:not(:first-child),.load-button,.save-button,.confirm-button.save,.confirm-footer):not(:disabled) {
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: 0 4px 12px #0002;
+}
+:root[data-tavern-opening] :is(.modal-btn,.agree-button,.nav-button,.recheck-button,.skip-button,.footer-button,.action-button,.toggle-btn,.confirm-button):not(:disabled):hover {
+  border-color: var(--op-gold);
+  box-shadow: 0 0 0 2px var(--op-tint);
+  filter: brightness(1.07);
+  transform: none;
+}
+:root[data-tavern-opening] :is(.modal-btn,.agree-button,.nav-button,.action-button,.toggle-btn,.confirm-button):disabled {
+  color: var(--op-soft);
+  background: var(--op-raised);
+  border-color: var(--op-stroke);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: .68;
+}
+@media (max-width: 560px) {
+  :root[data-tavern-opening] { --op-gutter: 12px; font-size: 14px; }
+  :root[data-tavern-opening] body { font-size: 14px; }
+  :root[data-tavern-opening] :is(.nav-button,.action-button,.confirm-button,.footer-button) {
+    padding: 6px 12px;
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tavern-opening] :is(button,.card-content,.special-recommend-card,.list-item,.selectable-card) {
+    transition: none;
+  }
+}

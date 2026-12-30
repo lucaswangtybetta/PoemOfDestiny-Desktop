@@ -1,0 +1,327 @@
+/* The local reader shares the gate artwork with the title screen. Keep these
+   tokens off Companion, the extension webview and card-owned documents. */
+body:has(.app-shell.is-codex, .reader-welcome) {
+  background: #091021;
+  --ink-surface: #16243d;
+  --ink-border-strong: #485d80;
+  --ink-text-bright: #f3f6ff;
+}
+
+.app-shell.is-codex[data-ui-theme] {
+  color-scheme: dark;
+  --ui-face: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --ink-bg: #091124;
+  --ink-header: #0c162b;
+  --ink-surface: #131f36;
+  --ink-surface-2: #1d2e4c;
+  --ink-border: #2b3c59;
+  --ink-border-strong: #475f83;
+  --ink-text: #d7e1f3;
+  --ink-text-bright: #f2f5ff;
+  --ink-text-muted: #a3b3ce;
+  --ink-text-dim: #899cba;
+  --ink-quote-bar: #6888b5;
+  --ink-quote-text: #b0c2df;
+  --ink-accent: #edcf99;
+  --ink-dialogue: #a3d6ee;
+  --ink-danger: #ff9d9a;
+  --ink-warn: #ffcf83;
+  --ink-menu-shadow: #03071580;
+  --ink-toggle-on: #638ed4;
+  --ink-toggle-knob: #fbfcff;
+  --ink-toggle-off-border: #7384a0;
+  --ink-player-bg: #172845;
+  --shine: #fff3d9;
+  --glow: #a2c5ff;
+  --lit: #2b4872;
+  --action-ink: #162139;
+  --action: linear-gradient(110deg, #eec987, #ffedc9 48%, #efca8e);
+  --sky: var(--gate-art);
+  --veil: 84%;
+  --ink-accent-soft: color-mix(in srgb, var(--ink-accent) 12%, transparent);
+  --ink-primary-hover: var(--lit);
+  --ink-danger-text: var(--ink-danger);
+  --ink-danger-hover: var(--ink-text-bright);
+  --ink-toggle-track: var(--ink-border-strong);
+  --ink-paper-line: transparent;
+  --border: var(--ink-border);
+  --muted: var(--ink-text-muted);
+  --ink: var(--ink-text);
+  --accent: var(--ink-accent);
+  --bg-card: var(--ink-surface);
+  --bg-elevated: var(--ink-surface-2);
+  --panel: color-mix(in srgb, var(--ink-surface) 94%, transparent);
+  --glass: color-mix(in srgb, var(--ink-header) 90%, transparent);
+  --gutter: clamp(10px, 2.6vw, 46px);
+  --reader-inset: max(var(--gutter), (100% - 1320px) / 2);
+  --edge: linear-gradient(90deg, transparent, var(--ink-accent) 45% 55%, transparent);
+  padding: 0;
+  gap: 0;
+  background:
+    linear-gradient(0deg, var(--ink-bg) 0%, transparent 55%),
+    linear-gradient(90deg, var(--ink-bg), color-mix(in srgb, var(--ink-bg) var(--veil), transparent) 60%),
+    var(--sky) 60% 40% / cover no-repeat var(--ink-bg);
+  color: var(--ink-text);
+  font-family: var(--ui-face);
+  font-size: 13.5px;
+  letter-spacing: .012em;
+  accent-color: var(--ink-toggle-on);
+}
+
+.app-shell.is-codex[data-ui-theme="day"] {
+  color-scheme: light;
+  --ink-bg: #e5edf8;
+  --ink-header: #f6f9ff;
+  --ink-surface: #fcfdff;
+  --ink-surface-2: #e8effa;
+  --ink-border: #cdd9ea;
+  --ink-border-strong: #a7b9d4;
+  --ink-text: #263858;
+  --ink-text-bright: #112545;
+  --ink-text-muted: #516682;
+  --ink-text-dim: #5f7089;
+  --ink-quote-bar: #7796be;
+  --ink-quote-text: #475b79;
+  --ink-accent: #79521e;
+  --ink-dialogue: #1b6086;
+  --ink-danger: #ac3747;
+  --ink-warn: #88501c;
+  --ink-menu-shadow: #26375730;
+  --ink-toggle-on: #436db1;
+  --ink-toggle-off-border: #6e7e98;
+  --ink-player-bg: #ebf3ff;
+  --shine: #273b63;
+  --glow: #2d568d;
+  --lit: #d5e5ff;
+  --action-ink: #fff8eb;
+  --action: linear-gradient(115deg, #314d79, #243856);
+  --veil: 82%;
+}
+
+.app-shell.is-codex[data-ui-theme="agy"] {
+  --ink-bg: #10141b;
+  --ink-header: #141922;
+  --ink-surface: #1c222d;
+  --ink-surface-2: #262f3c;
+  --ink-border: #333f50;
+  --ink-border-strong: #53617a;
+  --ink-text: #d0d8e4;
+  --ink-text-bright: #f4f7fc;
+  --ink-text-muted: #a1acc1;
+  --ink-text-dim: #8e9bb1;
+  --ink-quote-text: #b9c5d7;
+  --ink-accent: #b9cdeb;
+  --ink-player-bg: #202a38;
+  --shine: #ecf2ff;
+  --lit: #334460;
+  --action: linear-gradient(110deg, #92abd1, #dae8ff);
+  --sky: none;
+}
+
+/* Status and toast portals live outside the shell. Share its colors without
+   changing the content of the card-owned document inside the status dialog. */
+:root .app-shell[data-ui-theme="parchment"],
+body:has(.is-codex[data-ui-theme="parchment"]) > :is(.status-dialog, .st-host-toast) {
+  color-scheme: light;
+  --ink-bg: #dce9e4;
+  --ink-header: #f6faf6;
+  --ink-surface: #fefbf2;
+  --ink-surface-2: #e3eee9;
+  --ink-border: #bccfc7;
+  --ink-border-strong: #8eada4;
+  --ink-text: #263d3c;
+  --ink-text-bright: #102f33;
+  --ink-text-muted: #425e5a;
+  --ink-text-dim: #506863;
+  --ink-quote-bar: #71918c;
+  --ink-quote-text: #305550;
+  --ink-accent: #7e5b23;
+  --ink-dialogue: #145b5e;
+  --ink-danger: #a53532;
+  --ink-warn: #825220;
+  --ink-menu-shadow: #0d3c4136;
+  --ink-toggle-on: #1a6461;
+  --ink-toggle-knob: #fffdf6;
+  --ink-toggle-off-border: #5f827c;
+  --ink-player-bg: #deeee9;
+  --shine: #173f43;
+  --glow: #18605e;
+  --lit: #cbe4de;
+  --action-ink: #fff9e8;
+  --action: linear-gradient(115deg, #27615f, #103d44);
+  --paper-stock: url('./parchment.svg');
+  --sky: url('./celadon.svg');
+  --veil: 80%;
+  --panel:
+    linear-gradient(105deg, #fff8e98c, #fffaf0c9 43%, #fffdf7ad),
+    var(--paper-stock), #fdf8eb;
+  --glass: #f7fbf6ed;
+}
+
+:root .app-shell[data-ui-theme="pine"],
+body:has(.is-codex[data-ui-theme="pine"]) > :is(.status-dialog, .st-host-toast) {
+  color-scheme: dark;
+  --ink-bg: #091d1b;
+  --ink-header: #102925;
+  --ink-surface: #15332f;
+  --ink-surface-2: #20463e;
+  --ink-border: #2e554c;
+  --ink-border-strong: #477769;
+  --ink-text: #d3e8da;
+  --ink-text-bright: #f0f9ec;
+  --ink-text-muted: #a5c9ba;
+  --ink-text-dim: #95b7aa;
+  --ink-quote-bar: #6ca894;
+  --ink-quote-text: #b6dbca;
+  --ink-accent: #ecd49f;
+  --ink-dialogue: #98e3c5;
+  --ink-danger: #ffada0;
+  --ink-warn: #f4ce8b;
+  --ink-menu-shadow: #00120dc2;
+  --ink-toggle-on: #74c6a4;
+  --ink-toggle-knob: #0b3025;
+  --ink-toggle-off-border: #759e92;
+  --ink-player-bg: #1b4039;
+  --shine: #fff0c9;
+  --glow: #90dbbd;
+  --lit: #2a5548;
+  --action-ink: #09281d;
+  --action: linear-gradient(115deg, #80c9ac, #ceeacc 58%, #efdaaa);
+  --sky: url('./pine.svg');
+  --veil: 66%;
+}
+
+body:has(.is-codex:is([data-ui-theme="parchment"], [data-ui-theme="pine"])) > .status-dialog {
+  background: var(--ink-surface);
+  color: var(--ink-text);
+  border-color: var(--ink-border-strong);
+  & .status-actions {
+    background: linear-gradient(110deg, var(--ink-surface-2), var(--ink-header));
+    border-color: var(--ink-border);
+  }
+  & .status-actions strong { color: var(--shine); }
+  & .status-panel :is(button, select) {
+    color-scheme: inherit;
+    background: var(--ink-surface);
+    color: var(--ink-text-bright);
+    border-color: var(--ink-border-strong);
+  }
+  & .status-panel :is(button, select):is(:hover, :focus-visible) { border-color: var(--glow); color: var(--glow); }
+  & .status-hint { background: var(--ink-surface-2); color: var(--ink-warn); }
+}
+
+/* In the wide settings layout the illustration lives in the directory.
+   Leave just the upper arc of the gate behind the page heading. */
+@media (min-width: 900px) {
+  .app-shell.is-codex:not([data-ui-theme="parchment"]):has(.destiny-settings:not([hidden])) {
+    background:
+      linear-gradient(0deg, var(--ink-bg) max(0%, 100% - 330px), transparent),
+      linear-gradient(100deg, var(--ink-bg) 14%, color-mix(in srgb, var(--ink-bg) 72%, transparent)),
+      var(--sky) center top / 100% auto no-repeat var(--ink-bg);
+  }
+}
+
+.app-shell.is-codex[data-ui-theme="parchment"] {
+  background:
+    linear-gradient(0deg, #dce9e4 0%, #dce9e4a3 15%, transparent 39%),
+    var(--sky) center 45% / cover no-repeat var(--ink-bg);
+}
+.is-codex[data-ui-theme="parchment"] .reader-header {
+  --edge: linear-gradient(90deg, transparent, #e6c58a 45% 55%, transparent);
+  background: linear-gradient(110deg, #102e36, #1e494d 54%, #13383e);
+  box-shadow: inset 0 -1px #af9565, 0 2px 10px #183e3826;
+}
+.is-codex[data-ui-theme="parchment"] :is(.reader-identity, .reader-nav > button, .reader-actions) {
+  --shine: #fff4dc;
+  --ink-accent: #ebcc91;
+  --ink-quote-text: #c7ded9;
+  --ink-text-bright: #fffaf2;
+  --ink-border: #92bbb64d;
+  --ink-border-strong: #719d96;
+  --ink-surface-2: #2b5658;
+  --ink-accent-soft: #f0d4951a;
+  --glow: #f4d5a0;
+}
+.is-codex[data-ui-theme="parchment"] .chat-stream > .story-paper {
+  box-shadow: 0 5px 24px #12393214, 0 1px 3px #13433912;
+  border-color: #a8bdb3;
+}
+
+.is-codex ::selection { color: var(--ink-text-bright); background: var(--lit); }
+.is-codex :is(.main-scroll, .textarea, .composer-input, .reader-menu, .destiny-directory) {
+  scrollbar-color: var(--ink-border-strong) transparent;
+  scrollbar-width: thin;
+}
+.is-codex :is(.reader-header, .desktop-composer, .destiny-settings, .reader-menu) :focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.app-shell.is-codex .card-box {
+  background: var(--panel);
+  border-radius: 9px;
+  border-color: var(--ink-border);
+  color: var(--ink-text);
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor, .reader-menu) :is(.input, .textarea, select:not(.input)) {
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--ink-border-strong);
+  border-radius: 5px;
+  background-color: var(--ink-header);
+  font: 13px/1.6 var(--ui-face);
+  color: var(--ink-text-bright);
+  caret-color: var(--ink-accent);
+}
+.is-codex :is(.input, .textarea, select):focus {
+  outline: 2px solid color-mix(in srgb, var(--glow) 22%, transparent);
+  border-color: var(--glow);
+}
+.is-codex :is(.input, .textarea)::placeholder { color: var(--ink-text-dim); }
+.is-codex :is(.main-scroll, dialog, .floor-editor, .script-shortcuts, .destiny-empty) .btn {
+  font-family: var(--ui-face);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 6px 13px;
+  border-radius: 5px;
+  border-color: var(--ink-border-strong);
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor, .script-shortcuts) .btn-xs {
+  font-size: 12px;
+  padding: 4px 9px;
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor, .destiny-empty) .btn-primary,
+.is-codex .desktop-composer .composer-send {
+  background: var(--action);
+  color: var(--action-ink);
+  border: 1px solid var(--ink-accent);
+  box-shadow: inset 0 0 0 2px #ffffff33, inset 0 0 0 3px #47320930;
+  font-weight: 600;
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor, .script-shortcuts) .btn-danger {
+  border-color: color-mix(in srgb, var(--ink-danger) 55%, transparent);
+  color: var(--ink-danger);
+  background: color-mix(in srgb, var(--ink-danger) 6%, var(--ink-surface));
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor, .script-shortcuts) .btn:hover:enabled {
+  border-color: currentColor;
+  filter: brightness(1.08);
+}
+.is-codex :is(.main-scroll, dialog, .floor-editor) .btn:disabled { cursor: default; opacity: .56; }
+.is-codex .badge {
+  color: var(--ink-accent);
+  border-radius: 4px;
+  font-family: var(--ui-face);
+}
+.is-codex dialog.card-box {
+  background: var(--ink-surface);
+  border-color: var(--ink-border-strong);
+  padding: 20px;
+  box-shadow: 0 12px 72px var(--ink-menu-shadow);
+}
+.is-codex dialog::backdrop { background: #020817aa; backdrop-filter: blur(4px); }
+
+@container (max-width: 480px) {
+  .is-codex .main-scroll .btn-xs { padding: 4px 7px; }
+}

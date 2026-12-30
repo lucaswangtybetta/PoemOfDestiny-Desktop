@@ -1,0 +1,836 @@
+/* 月夜星盘。限定在含存档字段的正文楼层，不影响开局、第三方按钮或对白组件。 */
+.story-paper:has(.astrolabe-floor),
+.floor-editor.field-quick-edit {
+  color-scheme: dark;
+  --ff-paper: light-dark(#f4f5fc, #141827);
+  --ff-dawn: light-dark(#e7eaf8, #202942);
+  --ff-ink: light-dark(#242c47, #eaedf8);
+  --ff-note: light-dark(#53607a, #b3bed8);
+  --ff-accent: light-dark(#424f93, #c7d4ff);
+  --ff-dim: light-dark(#596bb1, #99afe8);
+  --ff-faint: color-mix(in srgb, var(--ff-dim) 15%, transparent);
+  --ff-line: color-mix(in srgb, var(--ff-dim) 34%, transparent);
+  --ff-blend: color-mix(in srgb, var(--ff-dim) 6%, transparent);
+  --ff-good: light-dark(#23654e, #94d4af);
+  --ff-down: light-dark(#a04233, #eea38b);
+  --ff-title: 'STKaiti', 'Kaiti SC', 'KaiTi', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif;
+  --ff-sans:
+    'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Source Han Sans CN', 'Noto Sans SC', sans-serif;
+  --ff-prose:
+    'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Serif SC', serif;
+  --ff-chrome: 13px;
+  --ink-accent: var(--ff-accent);
+  --ink-quote-text: var(--ff-note);
+  --ink-dialogue: var(--ff-accent);
+  --ink-text-bright: var(--ff-ink);
+  --ink-bg: var(--ff-paper);
+  --ink-border: var(--ff-line);
+  background: var(--ff-paper);
+  border-color: var(--ff-line);
+}
+[data-ui-theme='day'] :is(.story-paper:has(.astrolabe-floor), .floor-editor.field-quick-edit) {
+  color-scheme: light;
+}
+[data-ui-theme='parchment'] :is(.story-paper:has(.astrolabe-floor), .floor-editor.field-quick-edit) {
+  color-scheme: light;
+  --ff-paper: #fffaf0;
+  --ff-dawn: #deebe5;
+  --ff-ink: #213632;
+  --ff-note: #45605c;
+  --ff-accent: #16585b;
+  --ff-dim: #826331;
+  --ff-good: #2a6748;
+  --ff-down: #a43e2d;
+  --ff-halo: #d2e7df;
+  --ff-art: #557975;
+  background: var(--panel);
+}
+[data-ui-theme='pine'] :is(.story-paper:has(.astrolabe-floor), .floor-editor.field-quick-edit) {
+  --ff-paper: #122e2a;
+  --ff-dawn: #21473d;
+  --ff-ink: #d9ebe0;
+  --ff-note: #aed0bf;
+  --ff-accent: #f1d79f;
+  --ff-dim: #94d2b7;
+  --ff-halo: #336454;
+  --ff-art: #c3ead6;
+}
+.story-paper:has(.astrolabe-floor) {
+  padding: 0;
+  gap: 0;
+  border-radius: 8px;
+  container: ffolio / inline-size;
+  min-width: 0;
+}
+.story-paper:has(.astrolabe-floor) > .row {
+  margin: 7px 16px;
+}
+.story-paper:has(.astrolabe-floor) > .row > .muted {
+  color: var(--ff-note);
+}
+.astrolabe-floor {
+  --ff-side: clamp(17px, 4.3cqi, 32px);
+  --ff-inset: 30px;
+  min-width: 0;
+  padding-bottom: 4px;
+  color: var(--ff-ink);
+  overflow-wrap: anywhere;
+}
+.astrolabe-floor > :not(.ff-cover, .ff-foot, .ff-sample) {
+  margin-inline: var(--ff-side);
+  min-width: 0;
+}
+.astrolabe-floor > .story-prose {
+  color: var(--ff-ink);
+}
+.astrolabe-floor > .story-prose q {
+  color: var(--ff-accent);
+}
+.astrolabe-floor :is(.ff-cover, .ff-foot, .ff-sample) {
+  font: 400 var(--ff-chrome) / 1.6 var(--ff-sans);
+  text-align: left;
+  min-width: 0;
+  color: var(--ff-ink);
+}
+.astrolabe-floor .ff-cover {
+  margin-bottom: 10px;
+}
+.astrolabe-floor :is(.ff-sample, .ff-foot) [hidden],
+.astrolabe-floor .ff-sample[hidden] {
+  display: none;
+}
+.astrolabe-floor :is(.ff-name, .ff-smallprose) {
+  margin: 0;
+  padding: 0;
+}
+.astrolabe-floor :is(.ff-cover, .ff-foot, .ff-sample) svg {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.astrolabe-floor .ff-i {
+  height: 17px;
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+.astrolabe-floor :where(button.ff-trigger, button.ff-item, button.ff-source, button.ff-more) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  appearance: none;
+  min-width: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.astrolabe-floor button:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: 1px;
+}
+.astrolabe-floor .ff-cover {
+  position: relative;
+  isolation: isolate;
+  padding: 15px var(--ff-side) 17px;
+  background:
+    var(--paper-stock, none),
+    radial-gradient(ellipse at 80% 72%, var(--ff-halo, light-dark(#cbcfee, #38406a)), transparent 56%),
+    linear-gradient(105deg, var(--ff-paper), var(--ff-dawn));
+}
+.astrolabe-floor .ff-art {
+  position: absolute;
+  z-index: -1;
+  width: min(355px, 55%);
+  right: 0;
+  bottom: 0;
+  height: 104%;
+  color: var(--ff-art, light-dark(#606cba, #d8e0ff));
+  opacity: 0.56;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 50%),
+    linear-gradient(to top, #000 0%, #0009 56%, #0002 78%, transparent);
+  mask-composite: intersect;
+}
+[data-ui-theme='parchment'] .astrolabe-floor .ff-cover {
+  background:
+    linear-gradient(90deg, #e4f0eb 3%, #e4f0ebbd 48%, #edf1df70),
+    var(--sky) center 54% / max(100%, 720px) auto no-repeat #e4f0eb;
+  box-shadow: inset 0 1px #8ca69a44, inset 0 -1px #8ca69a44;
+}
+.astrolabe-floor .ff-titleline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 36px;
+}
+.astrolabe-floor .ff-quill {
+  color: var(--ff-accent);
+  height: 26px;
+  width: 26px;
+  stroke-width: 1.45;
+}
+.astrolabe-floor .ff-name {
+  color: var(--ff-accent);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+  font: 600 23px/1.35 var(--ff-title);
+  letter-spacing: 0.12em;
+}
+.astrolabe-floor .ff-rail {
+  flex: auto;
+  height: 1px;
+  position: relative;
+  background: linear-gradient(90deg, var(--ff-line), transparent 91%);
+}
+.astrolabe-floor .ff-rail::before {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--ff-dim);
+}
+.astrolabe-floor .ff-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 43px;
+  color: var(--ff-accent);
+  width: 100%;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+.astrolabe-floor .ff-veil {
+  width: auto;
+  padding: 0 7px;
+  min-height: 35px;
+  color: var(--ff-accent);
+  letter-spacing: 0.09em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.astrolabe-floor .ff-tip {
+  height: 16px;
+  width: 16px;
+  opacity: 0.95;
+  transition: transform 0.2s ease;
+}
+.astrolabe-floor .ff-trigger[aria-expanded='true'] .ff-tip {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .astrolabe-floor button.ff-trigger:hover {
+    background-color: var(--ff-blend);
+    color: var(--ff-ink);
+  }
+}
+.astrolabe-floor .ff-scene {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ff-note);
+  margin-top: 8px;
+  letter-spacing: 0.01em;
+}
+.astrolabe-floor .ff-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 19px;
+  align-items: center;
+}
+.astrolabe-floor .ff-when,
+.astrolabe-floor .ff-where,
+.astrolabe-floor .ff-weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.astrolabe-floor .ff-where {
+  align-items: flex-start;
+}
+.astrolabe-floor .ff-scene .ff-i {
+  width: 15px;
+  height: 15px;
+  color: var(--ff-dim);
+}
+.astrolabe-floor .ff-where .ff-i {
+  margin-top: 3px;
+}
+.astrolabe-floor time {
+  font-variant-numeric: tabular-nums;
+  color: var(--ff-ink);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.astrolabe-floor .ff-markedge {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: -9px;
+  left: var(--ff-side);
+  right: var(--ff-side);
+  color: var(--ff-dim);
+  height: 18px;
+}
+.astrolabe-floor .ff-markedge:before,
+.astrolabe-floor .ff-markedge:after {
+  content: '';
+  background: linear-gradient(to right, transparent, var(--ff-line) 20%, var(--ff-dim));
+  height: 1px;
+  flex: auto;
+  opacity: 0.76;
+}
+.astrolabe-floor .ff-markedge:after {
+  transform: scaleX(-1);
+}
+.astrolabe-floor .ff-markedge svg {
+  height: 17px;
+  width: 77px;
+}
+.astrolabe-floor .ff-sample {
+  margin: 0 var(--ff-side);
+  display: flex;
+  gap: 13px;
+  border-bottom: 1px solid var(--ff-faint);
+}
+.astrolabe-floor .ff-sample .ff-i {
+  color: var(--ff-dim);
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+}
+.astrolabe-floor .ff-smallprose {
+  font: 400 14px/1.85 var(--ff-prose);
+  color: var(--ff-note);
+  letter-spacing: 0.03em;
+}
+.astrolabe-floor .ff-foot {
+  margin: 0 var(--ff-side);
+  padding: 7px 0 17px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.astrolabe-floor .ff-foot:before {
+  content: '';
+  height: 1px;
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(to right, var(--ff-dim), var(--ff-line) 9%, var(--ff-faint) 85%, transparent);
+}
+.astrolabe-floor .ff-foot:after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--ff-dim);
+}
+.astrolabe-floor .ff-bhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  flex: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.astrolabe-floor .ff-bhead .ff-i {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.45;
+}
+.astrolabe-floor .ff-count {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--ff-note);
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.astrolabe-floor .ff-trail {
+  height: 1px;
+  background: linear-gradient(to right, var(--ff-line), transparent);
+  flex: 1;
+  max-width: 67px;
+}
+.astrolabe-floor .ff-log {
+  padding: 1px 0 11px var(--ff-inset);
+}
+.astrolabe-floor .ff-item {
+  display: grid;
+  align-items: center;
+  grid-template-columns:
+    minmax(86px, 1.08fr) minmax(70px, 0.92fr) 24px minmax(105px, 1.35fr) minmax(60px, 0.65fr)
+    15px;
+  column-gap: 10px;
+  min-height: 30px;
+  line-height: 1.5;
+  letter-spacing: 0.018em;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.astrolabe-floor .ff-item + .ff-item {
+  border-top: 1px solid color-mix(in srgb, var(--ff-faint) 52%, transparent);
+}
+.astrolabe-floor .ff-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ff-ink);
+}
+.astrolabe-floor .ff-label .ff-i {
+  height: 15px;
+  width: 15px;
+  color: var(--ff-dim);
+}
+.astrolabe-floor .ff-before {
+  color: var(--ff-note);
+}
+.astrolabe-floor .ff-item > .ff-i {
+  height: 14px;
+  width: 19px;
+  color: var(--ff-dim);
+  opacity: 0.87;
+}
+.astrolabe-floor .ff-after {
+  color: var(--ff-ink);
+  font-weight: 500;
+}
+.astrolabe-floor .ff-difference {
+  text-align: right;
+  justify-self: end;
+  color: var(--ff-note);
+  white-space: nowrap;
+  font-size: 13px;
+}
+.astrolabe-floor .ff-take {
+  color: var(--ff-good);
+  font-weight: 500;
+  font-size: 14px;
+}
+.astrolabe-floor .ff-cost {
+  color: var(--ff-down);
+  font-weight: 500;
+  font-size: 14px;
+}
+.astrolabe-floor .ff-memorybutton {
+  border-radius: 0;
+  border-top: 1px solid var(--ff-faint);
+}
+.astrolabe-floor .ff-recall {
+  position: relative;
+  margin: 1px 0 2px var(--ff-inset);
+  padding-left: 15px;
+}
+.astrolabe-floor .ff-recall:before {
+  content: '';
+  height: 100%;
+  width: 2px;
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(var(--ff-dim), var(--ff-line));
+  border-radius: 8px;
+  opacity: 0.8;
+}
+.astrolabe-floor .ff-recall .ff-smallprose {
+  color: color-mix(in srgb, var(--ff-ink) 74%, var(--ff-note));
+  font-size: 14.5px;
+}
+.astrolabe-floor .ff-foot .ff-trigger[aria-expanded='false'] {
+  color: var(--ff-note);
+}
+@container ffolio (max-width:620px) {
+  .astrolabe-floor {
+    --ff-inset: 12px;
+    --ff-side: 21px;
+  }
+  .astrolabe-floor .ff-art {
+    width: 56%;
+  }
+  .astrolabe-floor .ff-scene {
+    font-size: 12.5px;
+  }
+  .astrolabe-floor .ff-item {
+    grid-template-columns:
+      minmax(75px, 0.95fr) minmax(53px, 0.84fr) 19px minmax(91px, 1.2fr) minmax(61px, 0.7fr)
+      15px;
+    column-gap: 7px;
+    font-size: 13.5px;
+  }
+}
+@container ffolio (max-width:484px) {
+  .astrolabe-floor {
+    --ff-side: 17px;
+    --ff-inset: 0px;
+  }
+  .astrolabe-floor .ff-cover {
+    padding-top: 12px;
+    padding-bottom: 15px;
+  }
+  .astrolabe-floor .ff-name {
+    font-size: 21px;
+    gap: 8px;
+  }
+  .astrolabe-floor .ff-quill {
+    width: 23px;
+    height: 23px;
+  }
+  .astrolabe-floor .ff-scene {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+    gap: 4px;
+  }
+  .astrolabe-floor .ff-stamp {
+    column-gap: 12px;
+  }
+  .astrolabe-floor .ff-scene b {
+    margin: 0 4px;
+  }
+  .astrolabe-floor .ff-when,
+  .astrolabe-floor .ff-weather,
+  .astrolabe-floor .ff-where {
+    gap: 6px;
+  }
+  .astrolabe-floor .ff-item {
+    grid-template-columns: 1fr 0.78fr 14px 1.23fr 0.8fr 15px;
+    column-gap: 4px;
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .astrolabe-floor .ff-item > .ff-i {
+    width: 14px;
+  }
+  .astrolabe-floor .ff-difference {
+    font-size: 12px;
+  }
+  .astrolabe-floor .ff-take,
+  .astrolabe-floor .ff-cost {
+    font-size: 14px;
+  }
+  .astrolabe-floor .ff-label {
+    gap: 6px;
+  }
+  .astrolabe-floor .ff-recall {
+    padding-left: 13px;
+  }
+  .astrolabe-floor .ff-recall .ff-smallprose {
+    font-size: 14px;
+  }
+  .astrolabe-floor .ff-foot {
+    padding-bottom: 13px;
+  }
+}
+@container ffolio (max-width:389px) {
+  .astrolabe-floor {
+    --ff-side: 13px;
+  }
+  .astrolabe-floor .ff-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr) 12px minmax(0, 1.25fr) minmax(0, 1fr) 14px;
+    column-gap: 4px;
+  }
+  .astrolabe-floor .ff-label .ff-i {
+    display: none;
+  }
+  .astrolabe-floor .ff-name {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .astrolabe-floor .ff-titleline {
+    gap: 8px;
+  }
+  .astrolabe-floor .ff-stamp {
+    column-gap: 8px;
+  }
+  .astrolabe-floor .ff-scene b {
+    margin: 0 3px;
+  }
+  .astrolabe-floor .ff-recall .ff-smallprose {
+    letter-spacing: 0.01em;
+  }
+  .astrolabe-floor .ff-stamp .ff-week {
+    display: none;
+  }
+}
+@container ffolio (max-width:446px) {
+  .astrolabe-floor .ff-cover .ff-art {
+    opacity: 0.36;
+  }
+}
+@media (pointer: coarse) {
+  .astrolabe-floor .ff-trigger {
+    min-height: 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astrolabe-floor .ff-trigger,
+  .astrolabe-floor .ff-tip {
+    transition: none;
+  }
+}
+.astrolabe-floor .ff-name {
+  min-width: 0;
+}
+.astrolabe-floor .ff-name span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.astrolabe-floor .ff-veil {
+  flex: none;
+}
+.astrolabe-floor .ff-when,
+.astrolabe-floor .ff-weather,
+.astrolabe-floor .ff-where {
+  max-width: 100%;
+}
+.astrolabe-floor .ff-sample {
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 0 9px;
+}
+.astrolabe-floor .ff-reading {
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font: 400 max(14px, var(--prose-font-size)) / 1.75 var(--ff-prose);
+  color: var(--ff-note);
+  padding: 0 5px 5px;
+}
+.astrolabe-floor .ff-tools,
+.astrolabe-floor .ff-tools > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ff-note);
+}
+.astrolabe-floor .ff-tools {
+  justify-content: space-between;
+  min-height: 30px;
+  padding-bottom: 4px;
+}
+.astrolabe-floor .ff-status-block + .ff-status-block {
+  margin-top: 12px;
+}
+.astrolabe-floor .ff-recall {
+  display: flow-root;
+}
+.astrolabe-floor .ff-recall .ff-source {
+  float: right;
+  margin: 0 0 4px 10px;
+}
+.astrolabe-floor .ff-smallprose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.astrolabe-floor button.ff-source,
+.astrolabe-floor button.ff-more {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 29px;
+  color: var(--ff-accent);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border: 1px solid var(--ff-line);
+  border-radius: 5px;
+}
+.astrolabe-floor button.ff-more {
+  margin-top: 5px;
+  border-color: transparent;
+  color: var(--ff-dim);
+  padding-inline: 0 8px;
+}
+.astrolabe-floor button.ff-more[aria-expanded='true'] .ff-tip {
+  transform: rotate(180deg);
+}
+.astrolabe-floor button.ff-item {
+  width: 100%;
+  padding: 5px 0;
+}
+.astrolabe-floor button.ff-item .ff-edit {
+  color: var(--ff-dim);
+  justify-self: end;
+}
+.astrolabe-floor button.ff-item.ff-single .ff-after {
+  grid-column: 2 / span 3;
+}
+.astrolabe-floor button.ff-item :is(.ff-after, .ff-before, .ff-label > span) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+.astrolabe-floor button.ff-item .ff-difference {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.astrolabe-floor button:is(.ff-item, .ff-more, .ff-source):is(:hover, :focus-visible):enabled {
+  color: var(--ff-ink);
+  background-color: var(--ff-blend);
+}
+.astrolabe-floor button:disabled:is(.ff-item, .ff-source) {
+  opacity: 0.64;
+  cursor: default;
+}
+@container ffolio (max-width:328px) {
+  .astrolabe-floor .ff-rail {
+    display: none;
+  }
+  .astrolabe-floor .ff-titleline {
+    justify-content: space-between;
+  }
+  .astrolabe-floor .ff-label {
+    font-size: 12px;
+  }
+  .astrolabe-floor .ff-log {
+    padding-left: 0;
+  }
+  .astrolabe-floor .ff-difference {
+    font-size: 11px;
+  }
+  .astrolabe-floor .ff-tools {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .astrolabe-floor :is(button.ff-source, button.ff-more, button.ff-item) {
+    min-height: 44px;
+  }
+}
+
+/* Keep the local pencil in the flow, even with a tall scene, a long first line or a widget first. */
+.floor-segments > .ff-body-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 0 -3px;
+}
+.astrolabe-floor > .ff-sample[hidden] + .ff-body-actions {
+  margin-block-start: -10px;
+}
+.floor-segments .ff-body-edit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: 1px solid var(--ff-line, var(--ink-border));
+  border-radius: 5px;
+  background: var(--ff-blend, transparent);
+  color: var(--ff-accent, var(--ink-accent));
+  padding: 3px 9px;
+  min-height: 29px;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--ff-sans, inherit);
+}
+.floor-segments .ff-body-edit svg {
+  display: block;
+  flex: none;
+}
+.astrolabe-floor .ff-source-block {
+  min-width: 0;
+}
+.astrolabe-floor .ff-source-block + .ff-source-block {
+  padding-top: 10px;
+  border-top: 1px solid var(--ff-faint);
+}
+.astrolabe-floor .ff-scene-values {
+  display: grid;
+  gap: 2px;
+}
+.astrolabe-floor button.ff-scene-value {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 15px;
+  align-items: baseline;
+  justify-content: normal;
+  padding: 6px 5px;
+  gap: 14px;
+  min-height: 34px;
+  width: 100%;
+  color: var(--ff-ink);
+  font: inherit;
+  text-align: start;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.astrolabe-floor .ff-scene-key {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 7px;
+  color: var(--ff-note);
+}
+.astrolabe-floor .ff-scene-key .ff-i {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.astrolabe-floor .ff-scene-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-variant-numeric: tabular-nums;
+}
+.astrolabe-floor button.ff-scene-value .ff-edit {
+  color: var(--ff-dim);
+  align-self: center;
+}
+.floor-segments button:is(.ff-body-edit, .ff-scene-value):enabled:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--ff-dim, var(--ink-accent)) 12%, transparent);
+  color: var(--ff-ink, var(--ink-text-bright));
+}
+.floor-segments button:is(.ff-body-edit, .ff-scene-value):disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@container ffolio (max-width:380px) {
+  .astrolabe-floor button.ff-scene-value {
+    gap: 9px;
+    padding-inline: 0;
+  }
+}
+@media (pointer: coarse) {
+  .floor-segments button:is(.ff-body-edit, .ff-scene-value) {
+    min-height: 44px;
+  }
+}

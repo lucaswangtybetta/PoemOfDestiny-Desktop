@@ -1,0 +1,240 @@
+/* This sheet lives inside the action picker only. The card supplies the
+   buttons and all behavior. Colors come from the reader and the current floor. */
+:root {
+  --choice-ink: var(--ff-ink, var(--ink-text-bright));
+  --choice-accent: var(--ff-accent, var(--ink-accent));
+  --choice-star: var(--ink-accent);
+  --choice-muted: var(--ff-note, var(--ink-text-muted));
+  --choice-line: color-mix(in srgb, var(--ff-dim, var(--glow)) 31%, transparent);
+  --choice-wash: color-mix(in srgb, var(--ff-dim, var(--glow)) 9%, transparent);
+  --choice-halo: color-mix(in srgb, var(--choice-star) 13%, transparent);
+  --choice-ui: var(--ff-sans, var(--ui-face));
+}
+:root[data-tavern-palette="agy"] {
+  --choice-accent: var(--ink-accent);
+  --choice-ink: var(--ink-text-bright);
+  --choice-muted: var(--ink-text-muted);
+  --choice-wash: color-mix(in srgb, var(--ink-surface-2) 75%, transparent);
+}
+html, body { background: transparent !important; }
+body { margin: 0; padding: 4px 1px 8px; }
+#opt-shell {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  gap: 10px;
+  font: 400 14px/1.55 var(--choice-ui);
+  color: var(--choice-ink);
+}
+#opt-shell [hidden], #opt-shell #theme-toggle-btn { display: none; }
+#opt-shell .opt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 32px;
+}
+#opt-shell .tavern-options-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 500 15px/1.5 var(--choice-ui);
+  color: var(--choice-accent);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.tavern-options-heading::before {
+  content: "";
+  width: 21px;
+  height: 21px;
+  background: var(--choice-star);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='11' stroke-width='1.35'/%3E%3Ccircle cx='16' cy='16' r='13.3' opacity='.7' stroke-dasharray='.9 2.6'/%3E%3Cpath d='M16 0l2.8 13L32 16l-13.2 2.8L16 32l-2.8-13.2L0 16l13.2-3z' stroke='none' fill='black'/%3E%3Cpath d='m8 8 6 4m4 0 6-4m0 16-6-4m-4 0-6 4'/%3E%3Ccircle cx='16' cy='16' r='1' stroke='white'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#opt-shell .opt-bar::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--choice-line), transparent);
+}
+#opt-shell .opt-controls {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+#opt-shell .pill-btn {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--choice-line);
+  background: transparent;
+  border-radius: 5px;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--choice-muted);
+  font: 500 12px/1.4 var(--choice-ui);
+  white-space: nowrap;
+}
+#opt-shell .pill-btn svg { width: 14px; height: 14px; }
+#opt-shell .pill-btn:is(.active, :hover) {
+  color: var(--choice-accent);
+  background: var(--choice-wash);
+  border-color: var(--choice-accent);
+}
+#opt-shell #mode-toggle-btn.active {
+  color: var(--ink-danger);
+  border-color: color-mix(in srgb, var(--ink-danger) 55%, transparent);
+  background: color-mix(in srgb, var(--ink-danger) 8%, transparent);
+}
+#opt-shell .opt-feedback {
+  order: 2;
+  padding: 0;
+  color: var(--ff-good, var(--choice-accent));
+  font-size: 13px;
+  white-space: normal;
+}
+#opt-shell .opt-feedback:not(.show) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#opt-shell button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: -2px;
+}
+
+/* Each branch reads left to right, in the same order as keyboard focus. */
+#opt-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@media (min-width: 880px) {
+  #opt-list:has(.opt-btn:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  #opt-list .opt-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+#opt-shell .opt-btn {
+  --edge: var(--choice-line);
+  --pin: var(--choice-accent);
+  --wash: var(--choice-wash);
+  --mark: color-mix(in srgb, var(--pin) 57%, transparent);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 34px minmax(0, 1fr) 22px;
+  gap: clamp(10px, 1.7vw, 16px);
+  min-width: 0;
+  min-height: 58px;
+  padding: 11px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  text-align: left;
+  color: var(--choice-ink);
+  background:
+    radial-gradient(ellipse 93px 70px at 31px center, var(--wash), transparent),
+    linear-gradient(100deg, var(--wash), transparent 88%);
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  transition: border-color .18s, box-shadow .18s;
+}
+#opt-shell .opt-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  color: var(--pin);
+  font: 500 17px/1 var(--gate-roman), serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: transparent;
+  border: 0;
+}
+#opt-shell .opt-num::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--mark);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+#opt-shell .opt-num::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  box-shadow: -11px 11px var(--pin), 11px -11px var(--pin);
+}
+#opt-shell .opt-content {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font: 400 max(14px, var(--prose-font-size, 15px)) / clamp(1.55, var(--prose-line-height, 1.7), 2) var(--ff-prose, var(--ui-face));
+}
+#opt-shell .opt-text {
+  color: inherit;
+  font: inherit;
+  letter-spacing: .02em;
+  word-break: normal;
+}
+#opt-shell .opt-tag {
+  display: inline;
+  margin-right: .65em;
+  padding: 2px 6px;
+  color: var(--choice-star);
+  background: var(--choice-halo);
+  border: 0;
+  border-radius: 3px;
+  font: 500 .86em/1.5 var(--choice-ui);
+  box-decoration-break: clone;
+}
+#opt-shell .opt-btn::after {
+  content: "";
+  display: block;
+  height: 18px;
+  background: var(--mark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.3'%3E%3Cpath d='M3 8h17m-6-5 6 5-6 5'/%3E%3Cpath d='M7 4q.4 3.7 5 4-4.6.4-5 4-.4-3.6-5-4 4.6-.3 5-4' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .18s;
+}
+#opt-shell:not(.is-readonly) .opt-btn:is(:hover, :focus-visible, .is-flash) {
+  --edge: color-mix(in srgb, var(--choice-star) 65%, transparent);
+  --pin: var(--choice-star);
+  --wash: var(--choice-halo);
+  --mark: var(--pin);
+  box-shadow: inset 2px 0 var(--pin);
+}
+#opt-shell:not(.is-readonly) .opt-btn:is(:hover, :focus-visible, .is-flash)::after { transform: translateX(3px); }
+#opt-shell.is-readonly .opt-btn { grid-template-columns: 34px minmax(0, 1fr); }
+#opt-shell.is-readonly .opt-btn::after { display: none; }
+#opt-shell .opt-empty { color: var(--choice-muted); border-color: var(--choice-line); }
+
+@media (max-width: 500px) {
+  #opt-shell .opt-bar { column-gap: 6px; }
+  #opt-shell .pill-btn { padding-inline: 7px; }
+  #opt-shell .opt-btn { padding: 10px; column-gap: 10px; }
+  #opt-shell .opt-btn::after { width: 18px; }
+  /* Announce a pick in the heading's space without moving the next option. */
+  #opt-shell .opt-bar:has(.opt-feedback.show) .tavern-options-heading { display: none; }
+  #opt-shell .opt-feedback.show { order: 0; flex: 1 1 96px; }
+}
+@media (max-width: 310px) {
+  #opt-shell .opt-bar::before { display: none; }
+  #opt-shell .tavern-options-heading { font-size: 14px; gap: 6px; }
+  #opt-shell .opt-btn { grid-template-columns: 34px minmax(0, 1fr); }
+  #opt-shell .opt-btn::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #opt-shell *, #opt-shell *::after { transition: none; }
+}

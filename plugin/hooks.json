@@ -1,0 +1,37 @@
+{
+  "tavern-rp-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./dist/agy/hook-session-start.js",
+        "timeout": 20
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|mcp_tavern-in-agy_tavern-in-agy_story_commit_turn",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./dist/agy/hook-pre-tool-use.js",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./dist/agy/hook-pre-invocation.js",
+        "timeout": 20
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./dist/agy/hook-stop.js",
+        "timeout": 20
+      }
+    ]
+  }
+}

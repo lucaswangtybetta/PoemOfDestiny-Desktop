@@ -1,0 +1,14 @@
+/* This one rule is adopted by both the page and the preset helper. The
+   properties are resolved from the current reader, not the browser theme. */
+:host, body > :is(.char-info-library-host, .char-info-settings-host, .status-dialog) {
+  --tf-edge: color-mix(in srgb, var(--tf-glow) 38%, var(--tf-border));
+  --tf-soft: color-mix(in srgb, var(--tf-glow) 10%, transparent);
+  --tf-hover: color-mix(in srgb, var(--tf-glow) 7%, var(--tf-surface));
+  --tf-choice: color-mix(in srgb, var(--tf-lit) 67%, var(--tf-surface));
+  --tf-banner:
+    radial-gradient(ellipse at 19% 100%, var(--tf-soft), transparent 54%),
+    linear-gradient(115deg, var(--tf-surface-2), var(--tf-header) 72%);
+  --tf-positive: light-dark(#186c58, #89d9c5);
+  --tf-affinity: light-dark(#943350, #f6aec3);
+  --tf-veil: light-dark(#172e534d, #02081899);
+}
